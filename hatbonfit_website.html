@@ -1,0 +1,2509 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>hatbonFİT | Kadın &amp; Çocuk Personal Trainer ve Spor Rehberi (Üsküdar)</title>
+  <meta name="description" content="1996'dan beri tecrübe, Marmara BESYO mezunu ve TCF sertifikalı Hatice Batur Önal ile Üsküdar ve Çengelköy'de yerimizde veya evinizde kadınlara ve çocuklara özel Pilates, Temel Cimnastik ve Personal Training." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            forest: {
+              DEFAULT: '#1B4332',
+              light: '#2D6A4F',
+              dark: '#122E22',
+            },
+            coral: {
+              DEFAULT: '#E05A47',
+              hover: '#C94A38',
+              soft: '#FDF0EE',
+            },
+            sand: {
+              DEFAULT: '#FAF8F5',
+              dark: '#F1ECE4',
+            },
+            ink: '#1E242B',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1E242B;
+      overflow-x: hidden;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .pencil-card {
+      background-image: radial-gradient(#d8d2c7 0.75px, transparent 0.75px);
+      background-size: 14px 14px;
+    }
+
+    /* Branş Detay Kartı & Mini Hareket Animasyonları */
+    @keyframes branchReveal {
+      0% { opacity: 0; transform: translateY(8px) scale(0.99); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .branch-reveal {
+      animation: branchReveal 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes breathRingPulse {
+      0%, 100% { transform: scale(0.88); opacity: 0.35; }
+      50% { transform: scale(1.16); opacity: 0.85; }
+    }
+    @keyframes pilatesArmPump {
+      0%, 100% { transform: translateY(-4px); }
+      50% { transform: translateY(5px); }
+    }
+    @keyframes pilatesLegLift {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-10deg); }
+    }
+    @keyframes gymPlanorTilt {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(8deg); }
+    }
+    @keyframes sparklePop {
+      0%, 100% { transform: scale(0.6); opacity: 0.25; }
+      50% { transform: scale(1.25); opacity: 1; }
+    }
+    @keyframes kidsAgilityHop {
+      0%, 100% { transform: translate(0px, 0px); }
+      25% { transform: translate(16px, -16px); }
+      50% { transform: translate(32px, 0px); }
+      75% { transform: translate(16px, -14px); }
+    }
+    @keyframes ballBounceLoop {
+      0%, 100% { transform: translateY(0px) scaleY(1); }
+      45% { transform: translateY(-24px) scaleY(1.04); }
+      90% { transform: translateY(2px) scaleY(0.88); }
+    }
+    @keyframes squatBodyMove {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(15px); }
+    }
+    @keyframes overheadPressArms {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-18px); }
+    }
+    @keyframes postureAlignCycle {
+      0%, 15% { transform: rotate(17deg); }
+      55%, 85% { transform: rotate(-2deg); }
+      100% { transform: rotate(17deg); }
+    }
+    @keyframes momSideArc {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(11deg); }
+    }
+    @keyframes kidStarBounce {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-10px) scale(1.04); }
+    }
+    @keyframes heartBeatWave {
+      0%, 100% { transform: scale(0.85); opacity: 0.45; }
+      50% { transform: scale(1.2); opacity: 1; }
+    }
+
+    .svg-anim-box {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .svg-anim-hip {
+      transform-box: fill-box;
+      transform-origin: left bottom;
+    }
+    .svg-anim-base {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-coral selection:text-white">
+
+  <!-- =========================================================
+       BİLDİRİM KUTUSU (ALERT YERİNE ÖZEL TOAST MESAJI)
+  ========================================================== -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-forest text-white px-4 py-3 rounded-2xl shadow-xl border border-white/15 flex items-center gap-3 transition-all">
+    <i data-lucide="check-circle-2" class="w-5 h-5 text-coral shrink-0"></i>
+    <p id="toast-message" class="text-xs sm:text-sm font-medium leading-snug"></p>
+  </div>
+
+  <!-- =========================================================
+       ÜST GEZİNTİ ÇUBUĞU (NAVBAR — YÜKSEK ÇÖZÜNÜRLÜKLÜ hatbonFİT LOGOSU)
+  ========================================================== -->
+  <header class="sticky top-0 z-40 bg-sand/95 backdrop-blur-md border-b border-forest/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3">
+      <!-- Yüksek Kaliteli hatbonFİT Vektör Marka Kilidi -->
+      <a href="#top" class="flex items-center gap-3 group shrink-0" aria-label="hatbonFİT Ana Sayfa">
+        <svg class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 drop-shadow-xs transition-transform group-hover:scale-105" viewBox="0 0 176 176" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="navForestBadgeGrad" x1="0" y1="0" x2="176" y2="176" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#234E48" />
+              <stop offset="55%" stop-color="#1B4332" />
+              <stop offset="100%" stop-color="#122E22" />
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="176" height="176" rx="44" fill="url(#navForestBadgeGrad)" />
+          <rect x="1.5" y="1.5" width="173" height="173" rx="42.5" stroke="#FAF8F5" stroke-opacity="0.22" stroke-width="3" />
+          <g transform="translate(16, 16) scale(3)">
+            <path d="M36.5 14.5C33.4 10.5 28.6 8 23.2 8C14.3 8 7 15.3 7 24.2C7 33.1 14.3 40.4 23.2 40.4C29.8 40.4 35.4 36.4 37.9 30.7"
+                  stroke="#FAF8F5" stroke-opacity="0.28" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M15.5 14.5V33.5" stroke="#FAF8F5" stroke-width="3" stroke-linecap="round" />
+            <path d="M15.5 24H25.5C29.4 24 32 21.8 32 18.8C32 15.9 29.4 14.5 25.5 14.5H21.5V33.5"
+                  stroke="#FAF8F5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M21.5 28.5H29.5" stroke="#E05A47" stroke-width="2.8" stroke-linecap="round" />
+            <circle cx="35.8" cy="24" r="3.2" fill="#E05A47" />
+          </g>
+        </svg>
+        <div class="leading-none">
+          <div class="font-display text-2xl sm:text-[26px] tracking-tight">
+            <span class="font-bold text-forest">hatbon</span><span class="font-extrabold text-coral">FİT</span>
+          </div>
+          <div class="flex items-center gap-1.5 mt-1">
+            <span class="inline-block w-4 h-0.5 rounded-full bg-coral"></span>
+            <p class="text-[11px] font-semibold text-gray-600">Hatice Batur Önal • 1996’dan Beri</p>
+          </div>
+        </div>
+      </a>
+
+      <!-- Masaüstü Menü -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-gray-700">
+        <a href="#reformer-studyo" class="hover:text-coral transition">Reformer &amp; Kule</a>
+        <a href="#spor-rehberi" class="hover:text-coral transition">Pilates &amp; Cimnastik</a>
+        <a href="#hakkimda" class="hover:text-coral transition">1996’dan Beri &amp; TCF</a>
+        <a href="#program-bulucu" class="hover:text-coral transition">Program Bulucu</a>
+        <a href="#hizmet-bolgesi" class="hover:text-coral transition">Çengelköy &amp; Üsküdar</a>
+      </nav>
+
+      <!-- Sağ Hızlı Aksiyonlar -->
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="openVCardModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-sand-dark text-forest border border-forest/15 text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer">
+          <i data-lucide="qr-code" class="w-4 h-4 text-coral"></i>
+          <span class="hidden sm:inline">Kartvizit &amp; Logo</span>
+        </button>
+        <a href="#on-gorusme" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-coral hover:bg-coral-hover text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          <i data-lucide="calendar-heart" class="w-4 h-4"></i>
+          <span>Ücretsiz Ön Görüşme</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =========================================================
+         1. GİRİŞ (HERO) BÖLÜMÜ
+    ========================================================== -->
+    <section class="relative pt-10 pb-14 sm:pt-14 sm:pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
+      <div class="max-w-5xl mx-auto text-center">
+        <!-- Üst Uzmanlık Rozetleri -->
+        <div class="inline-flex flex-wrap items-center justify-center gap-2 bg-white border border-forest/15 px-4 py-2 rounded-full shadow-xs mb-6">
+          <span class="inline-flex items-center gap-1 text-xs font-bold text-forest">
+            <i data-lucide="award" class="w-3.5 h-3.5 text-coral"></i>
+            1996’dan Beri Tecrübe
+          </span>
+          <span class="text-gray-300">•</span>
+          <span class="inline-flex items-center gap-1 text-xs font-bold text-forest">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-coral"></i>
+            TCF Sertifikalı Eğitmen
+          </span>
+          <span class="text-gray-300">•</span>
+          <span class="inline-flex items-center gap-1 text-xs font-bold text-coral">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+            Çengelköy Yerimizde veya Evinizde
+          </span>
+        </div>
+
+        <!-- Ortalanmış Estetik Başlık -->
+        <h1 class="font-display text-3xl sm:text-5xl lg:text-[54px] font-extrabold text-forest leading-[1.14] tracking-tight text-center max-w-4xl mx-auto">
+          Bedeninize İyi Bakmanın En Zarif Hali: <span class="text-coral">Kadınlara ve Çocuklara Özel</span> Bilimsel Egzersiz
+        </h1>
+
+        <p class="mt-5 text-base sm:text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed text-center">
+          Marmara Üniversitesi BESYO mezunu, Beden Eğitimi Öğretmeni ve <strong>TCF sertifikalı</strong> eğitmen <strong>Hatice Batur Önal</strong> eşliğinde; <strong>Çengelköy’deki özel yerimizde</strong> veya <strong>Üsküdar’daki evinizin konforunda</strong> güvenli Reformer Pilates, Temel Cimnastik ve Fonksiyonel Antrenman.
+        </p>
+
+        <!-- Ana CTA Butonları -->
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+          <a href="#on-gorusme" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-coral hover:bg-coral-hover text-white font-bold text-sm sm:text-base shadow-md transition">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+            <span>Ücretsiz Tanışma &amp; Postür Analizi</span>
+          </a>
+          <a href="#reformer-studyo" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-forest hover:bg-forest-light text-white font-bold text-sm sm:text-base shadow-sm transition">
+            <i data-lucide="play-circle" class="w-5 h-5 text-coral"></i>
+            <span>Reformer &amp; Kule Hareketlerini İncele</span>
+          </a>
+          <button type="button" onclick="openVCardModal()" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-white hover:bg-sand-dark text-forest border border-forest/15 font-bold text-sm sm:text-base transition cursor-pointer">
+            <i data-lucide="contact" class="w-5 h-5 text-coral"></i>
+            <span>Dijital Kartvizit &amp; Logo</span>
+          </button>
+        </div>
+
+        <!-- 4'lü Güven Kartları Şeridi -->
+        <div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 text-center">
+          <div class="bg-white p-4 rounded-2xl border border-forest/10 shadow-xs">
+            <p class="font-display text-2xl sm:text-3xl font-extrabold text-coral">1996’dan</p>
+            <p class="text-xs sm:text-sm font-bold text-forest mt-1">Beri Kesintisiz Tecrübe</p>
+            <p class="text-[11px] text-gray-500 mt-0.5">30 yıllık akademik &amp; saha birikimi</p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-forest/10 shadow-xs">
+            <p class="font-display text-2xl sm:text-3xl font-extrabold text-forest">TCF</p>
+            <p class="text-xs sm:text-sm font-bold text-forest mt-1">Sertifikalı Uzmanlık</p>
+            <p class="text-[11px] text-gray-500 mt-0.5">Türkiye Cimnastik Federasyonu onaylı</p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-forest/10 shadow-xs">
+            <p class="font-display text-2xl sm:text-3xl font-extrabold text-coral">Çengelköy</p>
+            <p class="text-xs sm:text-sm font-bold text-forest mt-1">Yerimizde veya Evinizde</p>
+            <p class="text-[11px] text-gray-500 mt-0.5">Size özel hijyenik &amp; butik ortam</p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-forest/10 shadow-xs">
+            <p class="font-display text-2xl sm:text-3xl font-extrabold text-forest">%100</p>
+            <p class="text-xs sm:text-sm font-bold text-forest mt-1">Kadın &amp; Çocuk Odaklı</p>
+            <p class="text-[11px] text-gray-500 mt-0.5">Yaşa ve omurgaya özel güvenli plan</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. İNTERAKTİF 1:1 PİLATES REFORMER + KULE (TOWER) STÜDYOSU
+    ========================================================== -->
+    <section id="reformer-studyo" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-white border-y border-forest/10">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-8">
+          <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-coral bg-coral-soft px-3.5 py-1.5 rounded-full">
+            <i data-lucide="activity" class="w-3.5 h-3.5"></i>
+            1:1 Biyomekanik Hareket Laboratuvarı
+          </span>
+          <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-forest mt-3 text-center">
+            Pilates Reformer &amp; Kule (Tower) Hareket Analizi
+          </h2>
+          <p class="text-sm sm:text-base text-gray-600 mt-2.5 text-center">
+            Her egzersizde sabit kemik uzunlukları, omurga hizası ve yay direnci korunur. Egzersiz modunu yatay kaydırarak seçebilir, yay sertliğini değiştirebilir ve kuleyi açıp kapatabilirsiniz.
+          </p>
+        </div>
+
+        <!-- KONTROL PANELİ KARTI -->
+        <div class="bg-sand rounded-3xl p-4 sm:p-6 border border-forest/15 shadow-sm">
+          <!-- =========================================================
+               1. SATIR: RESİMLİ STÜDYO HAREKET ESKİZLERİ GALERİSİ (YATAY KAYDIRMALI)
+          ========================================================== -->
+          <div class="mb-4">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <h3 class="font-display text-xs sm:text-sm font-extrabold text-forest flex items-center gap-2">
+                <i data-lucide="pen-tool" class="w-4 h-4 text-coral shrink-0"></i>
+                <span>Stüdyo Hareket Eskizleri (Tıklayarak Simülasyonu Başlatın)</span>
+              </h3>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="text-[11px] text-gray-500 font-medium hidden md:inline mr-1">Sağa/Sola Kaydırın</span>
+                <button type="button" onclick="scrollSketchStrip(-260)" aria-label="Eskizleri Sola Kaydır" class="w-7 h-7 rounded-lg bg-white hover:bg-forest hover:text-white text-forest border border-forest/15 flex items-center justify-center transition cursor-pointer">
+                  <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                </button>
+                <button type="button" onclick="scrollSketchStrip(260)" aria-label="Eskizleri Sağa Kaydır" class="w-7 h-7 rounded-lg bg-white hover:bg-forest hover:text-white text-forest border border-forest/15 flex items-center justify-center transition cursor-pointer">
+                  <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <div id="sketch-gallery-strip" class="flex items-stretch gap-3 overflow-x-auto no-scrollbar snap-x snap-mandatory py-1 scroll-smooth">
+              <button type="button" data-sketch-mode="yaydrop" onclick="setReformerMode('yaydrop')" class="sketch-card pencil-card snap-start shrink-0 w-40 sm:w-44 text-left p-3 rounded-2xl border-2 border-coral bg-white transition group cursor-pointer shadow-xs">
+                <svg viewBox="0 0 120 70" preserveAspectRatio="xMidYMid meet" class="w-full h-14 mb-2">
+                  <line x1="15" y1="10" x2="15" y2="62" stroke="#1B4332" stroke-width="2.5"/>
+                  <line x1="15" y1="14" x2="55" y2="30" stroke="#E05A47" stroke-width="1.8" stroke-dasharray="3 2"/>
+                  <path d="M45 55 Q52 38 62 32 L88 55" fill="none" stroke="#1E242B" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="64" cy="24" r="5" fill="#1B4332"/>
+                </svg>
+                <p class="text-xs font-extrabold text-coral">01. Yay Drop</p>
+                <p class="text-[11px] text-gray-500">Kademeli yay inişi</p>
+              </button>
+
+              <button type="button" data-sketch-mode="kaydirma" onclick="setReformerMode('kaydirma')" class="sketch-card pencil-card snap-start shrink-0 w-40 sm:w-44 text-left p-3 rounded-2xl border border-forest/15 hover:border-coral bg-white transition group cursor-pointer">
+                <svg viewBox="0 0 120 70" preserveAspectRatio="xMidYMid meet" class="w-full h-14 mb-2">
+                  <line x1="15" y1="56" x2="105" y2="56" stroke="#9CA3AF" stroke-width="2"/>
+                  <path d="M28 50 L62 50 L78 36 L98 48" fill="none" stroke="#1E242B" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="24" cy="45" r="5" fill="#1B4332"/>
+                  <path d="M52 24 L36 24 M40 20 L35 24 L40 28" fill="none" stroke="#E05A47" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <p class="text-xs font-extrabold text-forest group-hover:text-coral">02. Kaydırma</p>
+                <p class="text-[11px] text-gray-500">Diz açılışı &amp; sola kayış</p>
+              </button>
+
+              <button type="button" data-sketch-mode="longstretch" onclick="setReformerMode('longstretch')" class="sketch-card pencil-card snap-start shrink-0 w-40 sm:w-44 text-left p-3 rounded-2xl border border-forest/15 hover:border-coral bg-white transition group cursor-pointer">
+                <svg viewBox="0 0 120 70" preserveAspectRatio="xMidYMid meet" class="w-full h-14 mb-2">
+                  <line x1="25" y1="48" x2="88" y2="26" stroke="#1E242B" stroke-width="2.8" stroke-linecap="round"/>
+                  <line x1="88" y1="26" x2="94" y2="52" stroke="#1B4332" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="94" cy="19" r="5" fill="#E05A47"/>
+                </svg>
+                <p class="text-xs font-extrabold text-forest group-hover:text-coral">03. Long Stretch</p>
+                <p class="text-[11px] text-gray-500">Tam vücut plank</p>
+              </button>
+
+              <button type="button" data-sketch-mode="armpull" onclick="setReformerMode('armpull')" class="sketch-card pencil-card snap-start shrink-0 w-40 sm:w-44 text-left p-3 rounded-2xl border border-forest/15 hover:border-coral bg-white transition group cursor-pointer">
+                <svg viewBox="0 0 120 70" preserveAspectRatio="xMidYMid meet" class="w-full h-14 mb-2">
+                  <path d="M48 54 L64 54 L64 26" fill="none" stroke="#1E242B" stroke-width="2.6" stroke-linecap="round"/>
+                  <line x1="64" y1="32" x2="40" y2="38" stroke="#E05A47" stroke-width="2.2" stroke-linecap="round"/>
+                  <circle cx="64" cy="18" r="5" fill="#1B4332"/>
+                </svg>
+                <p class="text-xs font-extrabold text-forest group-hover:text-coral">04. Arm &amp; Core Pull</p>
+                <p class="text-[11px] text-gray-500">Sırt &amp; duruş kuvveti</p>
+              </button>
+
+              <button type="button" data-sketch-mode="teaser" onclick="setReformerMode('teaser')" class="sketch-card pencil-card snap-start shrink-0 w-40 sm:w-44 text-left p-3 rounded-2xl border border-forest/15 hover:border-coral bg-white transition group cursor-pointer">
+                <svg viewBox="0 0 120 70" preserveAspectRatio="xMidYMid meet" class="w-full h-14 mb-2">
+                  <path d="M42 26 L60 54 L86 24" fill="none" stroke="#1E242B" stroke-width="2.6" stroke-linecap="round"/>
+                  <line x1="50" y1="36" x2="74" y2="32" stroke="#E05A47" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="38" cy="19" r="5" fill="#1B4332"/>
+                </svg>
+                <p class="text-xs font-extrabold text-forest group-hover:text-coral">05. Teaser V-Core</p>
+                <p class="text-[11px] text-gray-500">İleri seviye denge</p>
+              </button>
+
+              <button type="button" data-sketch-mode="kneestretch" onclick="setReformerMode('kneestretch')" class="sketch-card pencil-card snap-start shrink-0 w-40 sm:w-44 text-left p-3 rounded-2xl border border-forest/15 hover:border-coral bg-white transition group cursor-pointer">
+                <svg viewBox="0 0 120 70" preserveAspectRatio="xMidYMid meet" class="w-full h-14 mb-2">
+                  <path d="M36 52 L54 52 L66 30 L92 42" fill="none" stroke="#1E242B" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="72" cy="23" r="5" fill="#1B4332"/>
+                </svg>
+                <p class="text-xs font-extrabold text-forest group-hover:text-coral">06. Knee Stretch</p>
+                <p class="text-[11px] text-gray-500">Alt karın &amp; kalça</p>
+              </button>
+
+              <button type="button" data-sketch-mode="mermaid" onclick="setReformerMode('mermaid')" class="sketch-card pencil-card snap-start shrink-0 w-40 sm:w-44 text-left p-3 rounded-2xl border border-forest/15 hover:border-coral bg-white transition group cursor-pointer">
+                <svg viewBox="0 0 120 70" preserveAspectRatio="xMidYMid meet" class="w-full h-14 mb-2">
+                  <path d="M56 54 Q64 32 82 22" fill="none" stroke="#1E242B" stroke-width="2.6" stroke-linecap="round"/>
+                  <path d="M62 34 Q46 18 68 12" fill="none" stroke="#E05A47" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="85" cy="18" r="5" fill="#1B4332"/>
+                </svg>
+                <p class="text-xs font-extrabold text-forest group-hover:text-coral">07. Mermaid</p>
+                <p class="text-[11px] text-gray-500">Yan omurga esnetme</p>
+              </button>
+
+              <button type="button" data-sketch-mode="pushthrough" onclick="setReformerMode('pushthrough')" class="sketch-card pencil-card snap-start shrink-0 w-40 sm:w-44 text-left p-3 rounded-2xl border border-forest/15 hover:border-coral bg-white transition group cursor-pointer">
+                <svg viewBox="0 0 120 70" preserveAspectRatio="xMidYMid meet" class="w-full h-14 mb-2">
+                  <line x1="22" y1="10" x2="22" y2="60" stroke="#1B4332" stroke-width="2.5"/>
+                  <line x1="22" y1="22" x2="54" y2="30" stroke="#E05A47" stroke-width="2.2"/>
+                  <path d="M88 54 L64 54 L58 28" fill="none" stroke="#1E242B" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="58" cy="20" r="5" fill="#1B4332"/>
+                </svg>
+                <p class="text-xs font-extrabold text-forest group-hover:text-coral">08. Push-Through</p>
+                <p class="text-[11px] text-gray-500">Kule omuz açılışı</p>
+              </button>
+
+              <button type="button" data-sketch-mode="legsprings" onclick="setReformerMode('legsprings')" class="sketch-card pencil-card snap-start shrink-0 w-40 sm:w-44 text-left p-3 rounded-2xl border border-forest/15 hover:border-coral bg-white transition group cursor-pointer">
+                <svg viewBox="0 0 120 70" preserveAspectRatio="xMidYMid meet" class="w-full h-14 mb-2">
+                  <line x1="22" y1="10" x2="22" y2="60" stroke="#1B4332" stroke-width="2.5"/>
+                  <line x1="22" y1="18" x2="56" y2="20" stroke="#E05A47" stroke-width="1.8" stroke-dasharray="3 2"/>
+                  <path d="M88 54 L64 54 L56 20" fill="none" stroke="#1E242B" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="92" cy="50" r="5" fill="#1B4332"/>
+                </svg>
+                <p class="text-xs font-extrabold text-forest group-hover:text-coral">09. Leg Springs</p>
+                <p class="text-[11px] text-gray-500">Kule bacak yayları</p>
+              </button>
+
+              <button type="button" data-sketch-mode="cimnastik" onclick="selectSportBranch('cimnastik'); document.getElementById('spor-rehberi')?.scrollIntoView({ behavior: 'smooth' });" class="sketch-card pencil-card snap-start shrink-0 w-40 sm:w-44 text-left p-3 rounded-2xl border border-forest/15 hover:border-coral bg-white transition group cursor-pointer">
+                <svg viewBox="0 0 120 70" preserveAspectRatio="xMidYMid meet" class="w-full h-14 mb-2">
+                  <line x1="60" y1="36" x2="60" y2="60" stroke="#1E242B" stroke-width="2.5" stroke-linecap="round"/>
+                  <line x1="26" y1="30" x2="92" y2="38" stroke="#1E242B" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="96" cy="34" r="4.5" fill="#E05A47"/>
+                </svg>
+                <p class="text-xs font-extrabold text-forest group-hover:text-coral">10. Çocuk Planör</p>
+                <p class="text-[11px] text-gray-500">Temel cimnastik denge</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. Satır: Yay Sertliği & Sahne Kontrolleri -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-forest/10">
+            <!-- Yay Sertliği Seçici -->
+            <div class="flex flex-wrap items-center gap-1.5 bg-white px-3 py-1.5 rounded-xl border border-forest/15">
+              <span class="text-[11px] font-extrabold text-forest mr-1">Yay Sertliği:</span>
+              <button type="button" id="spring-light" onclick="setSpringResistance('light')" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-gray-600 hover:text-forest transition cursor-pointer">
+                1 Yay (Hafif)
+              </button>
+              <button type="button" id="spring-medium" onclick="setSpringResistance('medium')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-coral text-white shadow-xs transition cursor-pointer">
+                2 Yay (Orta)
+              </button>
+              <button type="button" id="spring-heavy" onclick="setSpringResistance('heavy')" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-gray-600 hover:text-forest transition cursor-pointer">
+                3 Yay (Güçlü)
+              </button>
+            </div>
+
+            <!-- Sağ Sahne & Tempo Kontrolleri -->
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="togglePilatesTower()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-sand-dark text-forest border border-forest/15 text-xs font-bold transition cursor-pointer">
+                <i data-lucide="columns-2" class="w-3.5 h-3.5 text-coral"></i>
+                <span id="ref-tower-label">Kule: Açık</span>
+              </button>
+
+              <button type="button" onclick="toggleProportionGuides()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-sand-dark text-forest border border-forest/15 text-xs font-bold transition cursor-pointer">
+                <i data-lucide="ruler" class="w-3.5 h-3.5 text-coral"></i>
+                <span id="ref-guides-label">Ölçüler: Açık</span>
+              </button>
+
+              <button type="button" onclick="toggleReformerTempo()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-sand-dark text-forest border border-forest/15 text-xs font-bold transition cursor-pointer">
+                <i data-lucide="gauge" class="w-3.5 h-3.5 text-coral"></i>
+                <span id="ref-tempo-label">Yavaş Nefes</span>
+              </button>
+
+              <button type="button" id="ref-play-btn" onclick="toggleReformerPlay()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-forest hover:bg-forest-light text-white text-xs font-bold transition cursor-pointer">
+                <i data-lucide="pause" class="w-3.5 h-3.5"></i>
+                <span>Duraklat</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 1:1 ERGONOMİK ORANLI REFORMER + KULE + KADIN EĞİTMEN SVG SAHNESİ -->
+          <div class="mt-4 bg-white rounded-2xl border border-forest/15 overflow-hidden shadow-inner">
+            <div class="w-full aspect-[920/400]">
+              <svg id="reformer-svg" viewBox="0 -45 920 400" preserveAspectRatio="xMidYMid meet" class="w-full h-full block" role="img" aria-label="1:1 Pilates Reformer ve Kule üzerinde egzersiz yapan kadın eğitmen simülasyonu">
+                <defs>
+                  <linearGradient id="woodFrameGrad" x1="0" y1="240" x2="0" y2="270" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#C8A27A" />
+                    <stop offset="100%" stop-color="#9C734B" />
+                  </linearGradient>
+                  <linearGradient id="carriagePadGrad" x1="0" y1="220" x2="0" y2="242" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#2D6A4F" />
+                    <stop offset="100%" stop-color="#1B4332" />
+                  </linearGradient>
+                  <pattern id="studioGridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1B4332" stroke-opacity="0.045" stroke-width="1" />
+                  </pattern>
+                </defs>
+
+                <!-- Stüdyo Arka Plan Izgarası & Zemin -->
+                <rect x="0" y="-45" width="920" height="400" fill="url(#studioGridPattern)" />
+                <line x1="60" y1="304" x2="875" y2="304" stroke="#1B4332" stroke-opacity="0.22" stroke-width="2.5" stroke-linecap="round" />
+
+                <!-- Ergonomik 1:1 Ölçü Çizgileri (Ölçüler: Açık/Kapalı) -->
+                <g id="proportion-guides" opacity="1" class="transition-opacity duration-200">
+                  <!-- Reformer Uzunluk Ölçüsü -->
+                  <line x1="126" y1="324" x2="835" y2="324" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="4 3" />
+                  <line x1="126" y1="318" x2="126" y2="330" stroke="#6B7280" stroke-width="1.4" />
+                  <line x1="835" y1="318" x2="835" y2="330" stroke="#6B7280" stroke-width="1.4" />
+                  <rect x="424" y="314" width="112" height="18" rx="6" fill="#FAF8F5" stroke="#1B4332" stroke-opacity="0.15" />
+                  <text x="480" y="326" text-anchor="middle" font-size="10" font-weight="700" fill="#1B4332">Reformer • 238 cm</text>
+
+                  <!-- Kule Yükseklik Ölçüsü -->
+                  <g id="tower-height-guide" class="transition-opacity duration-200">
+                    <line x1="94" y1="-18" x2="94" y2="304" stroke="#E05A47" stroke-opacity="0.65" stroke-width="1.2" stroke-dasharray="4 3" />
+                    <line x1="88" y1="-18" x2="100" y2="-18" stroke="#E05A47" stroke-width="1.4" />
+                    <line x1="88" y1="304" x2="100" y2="304" stroke="#E05A47" stroke-width="1.4" />
+                    <rect x="46" y="128" width="66" height="20" rx="6" fill="#FDF0EE" stroke="#E05A47" stroke-opacity="0.35" />
+                    <text x="79" y="141" text-anchor="middle" font-size="9.5" font-weight="700" fill="#E05A47">Kule 195cm</text>
+                  </g>
+                </g>
+
+                <!-- PİLATES KULESİ (HALF-CADILLAC TOWER) -->
+                <g id="pilates-tower-assembly" class="transition-opacity duration-200">
+                  <!-- Dikey Paslanmaz Çelik Direkler -->
+                  <line x1="141" y1="-18" x2="141" y2="244" stroke="#4B5563" stroke-width="6" stroke-linecap="round" />
+                  <line x1="242" y1="-18" x2="242" y2="244" stroke="#6B7280" stroke-width="5.5" stroke-linecap="round" />
+                  <!-- Üst Yatay Kule Barı & Gözleri -->
+                  <line x1="134" y1="-18" x2="249" y2="-18" stroke="#374151" stroke-width="7" stroke-linecap="round" />
+                  <circle cx="152" cy="-18" r="3.5" fill="#E05A47" />
+                  <circle cx="192" cy="-18" r="3.5" fill="#E05A47" />
+                  <circle cx="228" cy="-18" r="3.5" fill="#E05A47" />
+                  <!-- Dinamik Kule Yayları & Push-Through / Roll-Down Bar Katmanı -->
+                  <g id="tower-dynamic-rigging"></g>
+                </g>
+
+                <!-- REFORMER AHŞAP GÖVDE, AYAKLAR & FOOTBAR -->
+                <g id="reformer-frame">
+                  <!-- Ön & Arka Ahşap Ayaklar -->
+                  <rect x="148" y="264" width="22" height="40" rx="4" fill="#8C643E" />
+                  <rect x="786" y="264" width="22" height="40" rx="4" fill="#8C643E" />
+                  <!-- Ana Ahşap Şasi -->
+                  <rect x="126" y="242" width="710" height="24" rx="8" fill="url(#woodFrameGrad)" stroke="#785230" stroke-width="1.5" />
+                  <!-- Alüminyum Ray Hattı -->
+                  <line x1="145" y1="242" x2="818" y2="242" stroke="#D1D5DB" stroke-width="3" />
+                  <!-- Makara Direği (Sol) -->
+                  <line x1="141" y1="135" x2="141" y2="242" stroke="#374151" stroke-width="4" stroke-linecap="round" />
+                  <circle cx="141" cy="135" r="5" fill="#1B4332" />
+                  <!-- Ayarlanabilir Footbar (Sağ) -->
+                  <path d="M 816 244 L 802 182 L 792 182" fill="none" stroke="#374151" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <line x1="794" y1="182" x2="810" y2="182" stroke="#E05A47" stroke-width="8" stroke-linecap="round" />
+                </g>
+
+                <!-- DİNAMİK YAYLAR KATMANI -->
+                <g id="reformer-springs-layer"></g>
+
+                <!-- HAREKETLİ TAŞIYICI PLATFORM (CARRIAGE) -->
+                <g id="carriage-group" transform="translate(95, 0)">
+                  <!-- Tekerlekler -->
+                  <circle cx="290" cy="240" r="5" fill="#374151" />
+                  <circle cx="490" cy="240" r="5" fill="#374151" />
+                  <!-- Taşıyıcı Minder -->
+                  <rect x="265" y="222" width="250" height="17" rx="6" fill="url(#carriagePadGrad)" />
+                  <!-- Baş Desteği (Headrest) -->
+                  <rect x="268" y="211" width="44" height="11" rx="4" fill="#2D6A4F" />
+                  <!-- Omuz Destekleri (Shoulder Rests) -->
+                  <rect x="320" y="195" width="14" height="27" rx="5" fill="#1B4332" stroke="#FAF8F5" stroke-width="1.2" />
+                </g>
+
+                <!-- İP & KAYIŞ KATMANI -->
+                <g id="straps-layer"></g>
+
+                <!-- KADIN EĞİTMEN FİGÜRÜ (SABİT KEMİK UZUNLUKLU) -->
+                <g id="human-figure"></g>
+
+                <!-- ÜST SAĞ TELEMETRİ ROZETİ -->
+                <g transform="translate(565, -34)">
+                  <rect x="0" y="0" width="335" height="28" rx="14" fill="#1B4332" />
+                  <circle cx="16" cy="14" r="4.5" fill="#E05A47" />
+                  <text id="svg-telemetry-text" x="28" y="18" font-size="11.5" font-weight="700" fill="#FAF8F5">
+                    Mod: Yay Drop • Diz: 150° • Yay: 2 Orta
+                  </text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Alt Nefes Yönergesi & Hedef Kas Bandı -->
+            <div class="bg-sand px-4 py-3 border-t border-forest/10 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-forest">
+                <span class="w-2.5 h-2.5 rounded-full bg-coral animate-pulse shrink-0"></span>
+                <span id="breath-cue-text">Nefes Vererek Omurga Artikülasyonu &amp; Kademeli Yay İnişi</span>
+              </div>
+              <span id="exercise-benefit-badge" class="text-[11px] sm:text-xs font-semibold text-gray-600 bg-white px-3 py-1 rounded-full border border-forest/10">
+                Hedef: Derin Core, Omurga Artikülasyonu &amp; Yay Kontrolü
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. KADINLAR VE ÇOCUKLAR İÇİN SPOR & GELİŞİM REHBERİ
+    ========================================================== -->
+    <section id="spor-rehberi" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-8">
+          <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-coral bg-coral-soft px-3.5 py-1.5 rounded-full">
+            <i data-lucide="book-open-check" class="w-3.5 h-3.5"></i>
+            Kadın &amp; Çocuk Spor Ansiklopedisi
+          </span>
+          <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-forest mt-3 text-center">
+            Pilates, Temel Cimnastik ve Fonksiyonel Gelişim Rehberi
+          </h2>
+          <p class="text-sm sm:text-base text-gray-600 mt-2.5 text-center">
+            Kadın bedeninin yaşam evrelerine ve çocukların motor gelişim dönemlerine özel hazırladığımız 6 uzmanlık branşını inceleyin.
+          </p>
+        </div>
+
+        <!-- 6 Branş Seçim Sekmesi (Resimli & Sağa/Sola Kaydırmalı) -->
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <p class="text-xs sm:text-sm font-extrabold text-forest flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-4 h-4 text-coral shrink-0"></i>
+            <span>Branş Seçin (Sağa/Sola Kaydırın)</span>
+          </p>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span class="text-[11px] text-gray-500 font-medium hidden sm:inline mr-1">6 Uzmanlık Alanı</span>
+            <button type="button" onclick="scrollBranchStrip(-260)" aria-label="Branşları Sola Kaydır" class="w-8 h-8 rounded-xl bg-white hover:bg-forest hover:text-white text-forest border border-forest/15 flex items-center justify-center shadow-2xs transition cursor-pointer">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+            <button type="button" onclick="scrollBranchStrip(260)" aria-label="Branşları Sağa Kaydır" class="w-8 h-8 rounded-xl bg-white hover:bg-forest hover:text-white text-forest border border-forest/15 flex items-center justify-center shadow-2xs transition cursor-pointer">
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="sport-branch-tabs" class="flex items-stretch gap-3.5 overflow-x-auto no-scrollbar snap-x snap-mandatory py-1.5 mb-6 scroll-smooth">
+          <!-- 1. Mat & Reformer Pilates -->
+          <button type="button" data-branch="pilates" onclick="selectSportBranch('pilates')" class="branch-tab snap-start shrink-0 w-44 sm:w-48 p-3 rounded-2xl bg-forest text-white border-2 border-coral shadow-md transition-all duration-200 cursor-pointer flex flex-col text-left">
+            <div class="w-full h-20 rounded-xl bg-white/95 border border-forest/10 p-1.5 mb-2.5 flex items-center justify-center overflow-hidden">
+              <svg viewBox="0 0 140 76" preserveAspectRatio="xMidYMid meet" class="w-full h-full">
+                <rect x="14" y="62" width="112" height="5" rx="2.5" fill="#2D6A4F"/>
+                <circle cx="62" cy="46" r="15" fill="#E05A47" fill-opacity="0.14" stroke="#E05A47" stroke-width="1.3" stroke-dasharray="3 2"/>
+                <path d="M 64 56 Q 48 54 39 42" fill="none" stroke="#E05A47" stroke-width="6.5" stroke-linecap="round"/>
+                <circle cx="34" cy="35" r="5.5" fill="#F1C2A6" stroke="#1B4332" stroke-width="1.2"/>
+                <circle cx="29" cy="31" r="3" fill="#1B4332"/>
+                <path d="M 64 56 L 92 40 L 116 30" fill="none" stroke="#1B4332" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="44" y1="45" x2="86" y2="45" stroke="#F1C2A6" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="branch-dot w-2 h-2 rounded-full bg-coral animate-ping shrink-0"></span>
+              <span class="font-display text-xs sm:text-sm font-extrabold leading-tight">Mat &amp; Reformer Pilates</span>
+            </div>
+            <span class="branch-sub text-[11px] text-white/80 mt-1">Derin core &amp; zarif omurga</span>
+          </button>
+
+          <!-- 2. Temel Cimnastik -->
+          <button type="button" data-branch="cimnastik" onclick="selectSportBranch('cimnastik')" class="branch-tab snap-start shrink-0 w-44 sm:w-48 p-3 rounded-2xl bg-white text-forest border border-forest/15 hover:border-coral shadow-xs transition-all duration-200 cursor-pointer flex flex-col text-left">
+            <div class="w-full h-20 rounded-xl bg-sand border border-forest/10 p-1.5 mb-2.5 flex items-center justify-center overflow-hidden">
+              <svg viewBox="0 0 140 76" preserveAspectRatio="xMidYMid meet" class="w-full h-full">
+                <rect x="18" y="63" width="104" height="5" rx="2.5" fill="#1B4332" opacity="0.22"/>
+                <circle cx="32" cy="20" r="2.5" fill="#E05A47"/>
+                <circle cx="108" cy="18" r="2.5" fill="#2D6A4F"/>
+                <line x1="70" y1="40" x2="70" y2="62" stroke="#1B4332" stroke-width="5.5" stroke-linecap="round"/>
+                <line x1="36" y1="33" x2="100" y2="42" stroke="#E05A47" stroke-width="6" stroke-linecap="round"/>
+                <line x1="70" y1="39" x2="34" y2="31" stroke="#2D6A4F" stroke-width="5" stroke-linecap="round"/>
+                <line x1="88" y1="40" x2="80" y2="20" stroke="#F1C2A6" stroke-width="4" stroke-linecap="round"/>
+                <line x1="92" y1="41" x2="112" y2="32" stroke="#F1C2A6" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="105" cy="36" r="5.5" fill="#F1C2A6" stroke="#1B4332" stroke-width="1.2"/>
+                <circle cx="109" cy="32" r="2.8" fill="#E05A47"/>
+              </svg>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="branch-dot w-2 h-2 rounded-full bg-forest/25 shrink-0"></span>
+              <span class="font-display text-xs sm:text-sm font-extrabold leading-tight">Temel Cimnastik</span>
+            </div>
+            <span class="branch-sub text-[11px] text-gray-500 mt-1">Esneklik, denge &amp; planör</span>
+          </button>
+
+          <!-- 3. Çocuk Koordinasyon -->
+          <button type="button" data-branch="cocuk" onclick="selectSportBranch('cocuk')" class="branch-tab snap-start shrink-0 w-44 sm:w-48 p-3 rounded-2xl bg-white text-forest border border-forest/15 hover:border-coral shadow-xs transition-all duration-200 cursor-pointer flex flex-col text-left">
+            <div class="w-full h-20 rounded-xl bg-sand border border-forest/10 p-1.5 mb-2.5 flex items-center justify-center overflow-hidden">
+              <svg viewBox="0 0 140 76" preserveAspectRatio="xMidYMid meet" class="w-full h-full">
+                <line x1="16" y1="64" x2="124" y2="64" stroke="#1B4332" stroke-opacity="0.25" stroke-width="2.5" stroke-linecap="round"/>
+                <polygon points="36,64 41,53 46,64" fill="#E05A47"/>
+                <polygon points="65,64 70,53 75,64" fill="#1B4332"/>
+                <polygon points="94,64 99,53 104,64" fill="#E05A47"/>
+                <circle cx="114" cy="44" r="5.5" fill="#E05A47" stroke="#1B4332" stroke-width="1.2"/>
+                <line x1="54" y1="41" x2="48" y2="54" stroke="#1B4332" stroke-width="4.5" stroke-linecap="round"/>
+                <line x1="57" y1="41" x2="66" y2="52" stroke="#2D6A4F" stroke-width="4.5" stroke-linecap="round"/>
+                <line x1="55" y1="26" x2="55" y2="42" stroke="#E05A47" stroke-width="6.5" stroke-linecap="round"/>
+                <line x1="55" y1="30" x2="43" y2="23" stroke="#F1C2A6" stroke-width="3.8" stroke-linecap="round"/>
+                <line x1="55" y1="30" x2="67" y2="22" stroke="#F1C2A6" stroke-width="3.8" stroke-linecap="round"/>
+                <circle cx="55" cy="18" r="5.5" fill="#F1C2A6" stroke="#1B4332" stroke-width="1.2"/>
+              </svg>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="branch-dot w-2 h-2 rounded-full bg-forest/25 shrink-0"></span>
+              <span class="font-display text-xs sm:text-sm font-extrabold leading-tight">Çocuk Koordinasyon</span>
+            </div>
+            <span class="branch-sub text-[11px] text-gray-500 mt-1">Hız, çeviklik &amp; oyun parkuru</span>
+          </button>
+
+          <!-- 4. Kadın Fonksiyonel Kuvvet -->
+          <button type="button" data-branch="kadin" onclick="selectSportBranch('kadin')" class="branch-tab snap-start shrink-0 w-44 sm:w-48 p-3 rounded-2xl bg-white text-forest border border-forest/15 hover:border-coral shadow-xs transition-all duration-200 cursor-pointer flex flex-col text-left">
+            <div class="w-full h-20 rounded-xl bg-sand border border-forest/10 p-1.5 mb-2.5 flex items-center justify-center overflow-hidden">
+              <svg viewBox="0 0 140 76" preserveAspectRatio="xMidYMid meet" class="w-full h-full">
+                <line x1="24" y1="65" x2="116" y2="65" stroke="#1B4332" stroke-opacity="0.22" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="63" y1="45" x2="59" y2="64" stroke="#1B4332" stroke-width="5.5" stroke-linecap="round"/>
+                <line x1="77" y1="45" x2="81" y2="64" stroke="#1B4332" stroke-width="5.5" stroke-linecap="round"/>
+                <line x1="70" y1="26" x2="70" y2="45" stroke="#E05A47" stroke-width="8.5" stroke-linecap="round"/>
+                <circle cx="70" cy="17" r="5.5" fill="#F1C2A6" stroke="#1B4332" stroke-width="1.2"/>
+                <circle cx="70" cy="12" r="3" fill="#1B4332"/>
+                <line x1="65" y1="29" x2="54" y2="18" stroke="#F1C2A6" stroke-width="4" stroke-linecap="round"/>
+                <line x1="75" y1="29" x2="86" y2="18" stroke="#F1C2A6" stroke-width="4" stroke-linecap="round"/>
+                <line x1="48" y1="17" x2="92" y2="17" stroke="#1B4332" stroke-width="2.8" stroke-linecap="round"/>
+                <circle cx="48" cy="17" r="3.2" fill="#E05A47"/>
+                <circle cx="92" cy="17" r="3.2" fill="#E05A47"/>
+              </svg>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="branch-dot w-2 h-2 rounded-full bg-forest/25 shrink-0"></span>
+              <span class="font-display text-xs sm:text-sm font-extrabold leading-tight">Kadın Fonksiyonel Kuvvet</span>
+            </div>
+            <span class="branch-sub text-[11px] text-gray-500 mt-1">Kemik yoğunluğu &amp; sıkılaşma</span>
+          </button>
+
+          <!-- 5. Omurga & Postür Terapisi -->
+          <button type="button" data-branch="postur" onclick="selectSportBranch('postur')" class="branch-tab snap-start shrink-0 w-44 sm:w-48 p-3 rounded-2xl bg-white text-forest border border-forest/15 hover:border-coral shadow-xs transition-all duration-200 cursor-pointer flex flex-col text-left">
+            <div class="w-full h-20 rounded-xl bg-sand border border-forest/10 p-1.5 mb-2.5 flex items-center justify-center overflow-hidden">
+              <svg viewBox="0 0 140 76" preserveAspectRatio="xMidYMid meet" class="w-full h-full">
+                <line x1="70" y1="10" x2="70" y2="68" stroke="#2D6A4F" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+                <circle cx="70" cy="60" r="4" fill="#1B4332"/>
+                <path d="M 70 60 Q 67 42 70 25" fill="none" stroke="#E05A47" stroke-width="6.5" stroke-linecap="round"/>
+                <circle cx="69.5" cy="50" r="2" fill="#FAF8F5"/>
+                <circle cx="69" cy="41" r="2" fill="#FAF8F5"/>
+                <circle cx="69.5" cy="32" r="2" fill="#FAF8F5"/>
+                <circle cx="70" cy="17" r="5.5" fill="#F1C2A6" stroke="#1B4332" stroke-width="1.2"/>
+                <path d="M 46 34 L 58 34 M 54 31 L 58 34 L 54 37" fill="none" stroke="#2D6A4F" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M 94 34 L 82 34 M 86 31 L 82 34 L 86 37" fill="none" stroke="#2D6A4F" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="branch-dot w-2 h-2 rounded-full bg-forest/25 shrink-0"></span>
+              <span class="font-display text-xs sm:text-sm font-extrabold leading-tight">Omurga &amp; Postür Terapisi</span>
+            </div>
+            <span class="branch-sub text-[11px] text-gray-500 mt-1">Dik duruş &amp; bel-boyun koruma</span>
+          </button>
+
+          <!-- 6. Anne & Çocuk Akışı -->
+          <button type="button" data-branch="annecocuk" onclick="selectSportBranch('annecocuk')" class="branch-tab snap-start shrink-0 w-44 sm:w-48 p-3 rounded-2xl bg-white text-forest border border-forest/15 hover:border-coral shadow-xs transition-all duration-200 cursor-pointer flex flex-col text-left">
+            <div class="w-full h-20 rounded-xl bg-sand border border-forest/10 p-1.5 mb-2.5 flex items-center justify-center overflow-hidden">
+              <svg viewBox="0 0 140 76" preserveAspectRatio="xMidYMid meet" class="w-full h-full">
+                <line x1="18" y1="65" x2="122" y2="65" stroke="#1B4332" stroke-opacity="0.22" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="70" cy="24" r="7" fill="#FDF0EE" stroke="#E05A47" stroke-width="1.2"/>
+                <path d="M 70 27 L 67 24 A 1.8 1.8 0 0 1 70 21.8 A 1.8 1.8 0 0 1 73 24 Z" fill="#E05A47"/>
+                <line x1="45" y1="45" x2="41" y2="64" stroke="#1B4332" stroke-width="5" stroke-linecap="round"/>
+                <line x1="51" y1="45" x2="55" y2="64" stroke="#1B4332" stroke-width="5" stroke-linecap="round"/>
+                <line x1="48" y1="26" x2="48" y2="45" stroke="#E05A47" stroke-width="7.5" stroke-linecap="round"/>
+                <path d="M 48 28 Q 57 17 64 21" fill="none" stroke="#F1C2A6" stroke-width="3.8" stroke-linecap="round"/>
+                <circle cx="48" cy="18" r="5.5" fill="#F1C2A6" stroke="#1B4332" stroke-width="1.2"/>
+                <line x1="90" y1="50" x2="86" y2="64" stroke="#2D6A4F" stroke-width="4.5" stroke-linecap="round"/>
+                <line x1="96" y1="50" x2="100" y2="64" stroke="#2D6A4F" stroke-width="4.5" stroke-linecap="round"/>
+                <line x1="93" y1="36" x2="93" y2="50" stroke="#1B4332" stroke-width="6.5" stroke-linecap="round"/>
+                <line x1="93" y1="39" x2="82" y2="30" stroke="#F1C2A6" stroke-width="3.5" stroke-linecap="round"/>
+                <line x1="93" y1="39" x2="104" y2="30" stroke="#F1C2A6" stroke-width="3.5" stroke-linecap="round"/>
+                <circle cx="93" cy="29" r="5" fill="#F1C2A6" stroke="#1B4332" stroke-width="1.2"/>
+              </svg>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="branch-dot w-2 h-2 rounded-full bg-forest/25 shrink-0"></span>
+              <span class="font-display text-xs sm:text-sm font-extrabold leading-tight">Anne &amp; Çocuk Akışı</span>
+            </div>
+            <span class="branch-sub text-[11px] text-gray-500 mt-1">Birlikte sağlıklı yaşam</span>
+          </button>
+        </div>
+
+        <!-- Dinamik Branş Detay Kartı -->
+        <div id="branch-detail-card" class="bg-white rounded-3xl p-6 sm:p-8 border border-forest/15 shadow-sm mb-12"></div>
+
+        <!-- Çocuk Gelişim Dönemleri & Kadın Yaşam Evreleri İkili Rehber -->
+        <div class="grid lg:grid-cols-2 gap-6">
+          <div class="bg-white rounded-3xl p-6 sm:p-7 border border-forest/15 shadow-xs">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-11 h-11 rounded-2xl bg-coral-soft text-coral flex items-center justify-center shrink-0">
+                <i data-lucide="smile" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h3 class="font-display text-lg sm:text-xl font-extrabold text-forest">Yaş Gruplarına Göre Çocuk Spor Yol Haritası</h3>
+                <p class="text-xs text-gray-500">TCF Temel Cimnastik &amp; Beden Eğitimi Pedagojisi</p>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div class="p-4 rounded-2xl bg-sand border border-forest/10">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-coral uppercase">4 – 6 Yaş • Erken Çocukluk</span>
+                  <span class="text-[11px] font-bold text-forest bg-white px-2.5 py-0.5 rounded-full">Oyun &amp; Denge</span>
+                </div>
+                <p class="text-sm font-bold text-forest mt-1">Temel Hareket Becerileri &amp; Vestibüler Denge</p>
+                <p class="text-xs text-gray-600 mt-1 leading-relaxed">
+                  Sıçrama, yuvarlanma, tek ayak denge, el-göz koordinasyonu ve ritim duygusu oyunlaştırılmış istasyonlarla kazandırılır.
+                </p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-sand border border-forest/10">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-coral uppercase">7 – 10 Yaş • Altın Gelişim Çağı</span>
+                  <span class="text-[11px] font-bold text-forest bg-white px-2.5 py-0.5 rounded-full">Temel Cimnastik</span>
+                </div>
+                <p class="text-sm font-bold text-forest mt-1">Esneklik, Köprü/Planör &amp; Branş Altyapısı</p>
+                <p class="text-xs text-gray-600 mt-1 leading-relaxed">
+                  Tüm spor branşlarının (yüzme, voleybol, basketbol, tenis) alfabesi olan temel cimnastik duruşları, esneklik ve vücut hakimiyeti oluşturulur.
+                </p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-sand border border-forest/10">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-coral uppercase">11 – 14 Yaş • Ergenlik &amp; Okul Çağı</span>
+                  <span class="text-[11px] font-bold text-forest bg-white px-2.5 py-0.5 rounded-full">Postür &amp; Çeviklik</span>
+                </div>
+                <p class="text-sm font-bold text-forest mt-1">Hızlı Boy Uzamasında Omurga &amp; Skolyoz Koruması</p>
+                <p class="text-xs text-gray-600 mt-1 leading-relaxed">
+                  Masa başı ders ve ekran kullanımına bağlı kamburluğu önleyen sırt kuvvetlendirme, core dengesi ve çeviklik antrenmanları uygulanır.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-6 sm:p-7 border border-forest/15 shadow-xs">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-11 h-11 rounded-2xl bg-forest text-white flex items-center justify-center shrink-0">
+                <i data-lucide="heart-pulse" class="w-6 h-6 text-coral"></i>
+              </div>
+              <div>
+                <h3 class="font-display text-lg sm:text-xl font-extrabold text-forest">Kadınların Yaşam Evrelerine Özel Yaklaşım</h3>
+                <p class="text-xs text-gray-500">30 Yıllık Tecrübe ile Eklem Dostu ve Bilimsel Planlama</p>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div class="p-4 rounded-2xl bg-sand border border-forest/10">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-forest uppercase">Yoğun İş &amp; Masa Başı Yaşamı</span>
+                  <span class="text-[11px] font-bold text-coral bg-white px-2.5 py-0.5 rounded-full">Ağrısız Omurga</span>
+                </div>
+                <p class="text-sm font-bold text-forest mt-1">Boyun-Bel Rahatlatma &amp; Sıkılaşma</p>
+                <p class="text-xs text-gray-600 mt-1 leading-relaxed">
+                  Kısalan göğüs ve kalça fleksörlerini açarken sırt ve derin karın kaslarını güçlendirerek gün boyu enerjik bir duruş sağlar.
+                </p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-sand border border-forest/10">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-forest uppercase">Hamilelik Sonrası (Postpartum)</span>
+                  <span class="text-[11px] font-bold text-coral bg-white px-2.5 py-0.5 rounded-full">Pelvik &amp; Core</span>
+                </div>
+                <p class="text-sm font-bold text-forest mt-1">Diastasis Recti &amp; Pelvik Taban Toparlanması</p>
+                <p class="text-xs text-gray-600 mt-1 leading-relaxed">
+                  Karın duvarı ayrışmasını gözeten güvenli nefes protokolleri ve kademeli Reformer direnciyle bedeni zorlamadan eski formuna kavuşturur.
+                </p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-sand border border-forest/10">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-forest uppercase">40+ Yaş &amp; Menopoz Dönemi</span>
+                  <span class="text-[11px] font-bold text-coral bg-white px-2.5 py-0.5 rounded-full">Kemik &amp; Denge</span>
+                </div>
+                <p class="text-sm font-bold text-forest mt-1">Kemik Yoğunluğu Koruması &amp; Metabolik Canlılık</p>
+                <p class="text-xs text-gray-600 mt-1 leading-relaxed">
+                  Osteopeni/osteoporoz riskine karşı kontrollü yay ve direnç çalışmalarıyla kas kütlesini, eklem sağlığını ve dengeyi korur.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. HAKKIMDA & RESMİ SERTİFİKALAR (1996'DAN BERİ & TCF)
+    ========================================================== -->
+    <section id="hakkimda" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white border-y border-forest/10">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+          <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-coral bg-coral-soft px-3.5 py-1.5 rounded-full">
+            <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+            1996’dan Beri Akademik ve Federasyon Onaylı Uzmanlık
+          </span>
+          <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-forest mt-3 text-center">
+            Hareketi Bir Zorunluluk Değil, Yaşam Boyu Süren Bir Keyfe Dönüştürün
+          </h2>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-6 bg-sand rounded-3xl p-6 sm:p-8 border border-forest/15">
+            <div class="flex items-center gap-4 mb-5">
+              <!-- Yüksek Kaliteli hatbonFİT Amblemi -->
+              <svg class="w-16 h-16 shrink-0 drop-shadow-xs" viewBox="0 0 176 176" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="0" y="0" width="176" height="176" rx="44" fill="url(#navForestBadgeGrad)" />
+                <rect x="1.5" y="1.5" width="173" height="173" rx="42.5" stroke="#FAF8F5" stroke-opacity="0.22" stroke-width="3" />
+                <g transform="translate(16, 16) scale(3)">
+                  <path d="M36.5 14.5C33.4 10.5 28.6 8 23.2 8C14.3 8 7 15.3 7 24.2C7 33.1 14.3 40.4 23.2 40.4C29.8 40.4 35.4 36.4 37.9 30.7" stroke="#FAF8F5" stroke-opacity="0.28" stroke-width="2.2" stroke-linecap="round" />
+                  <path d="M15.5 14.5V33.5" stroke="#FAF8F5" stroke-width="3" stroke-linecap="round" />
+                  <path d="M15.5 24H25.5C29.4 24 32 21.8 32 18.8C32 15.9 29.4 14.5 25.5 14.5H21.5V33.5" stroke="#FAF8F5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M21.5 28.5H29.5" stroke="#E05A47" stroke-width="2.8" stroke-linecap="round" />
+                  <circle cx="35.8" cy="24" r="3.2" fill="#E05A47" />
+                </g>
+              </svg>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="font-display text-xl sm:text-2xl font-extrabold text-forest">Hatice Batur Önal</h3>
+                  <span class="text-[11px] font-extrabold bg-coral text-white px-2.5 py-0.5 rounded-full">TCF Sertifikalı</span>
+                </div>
+                <p class="text-xs sm:text-sm font-semibold text-gray-600 mt-0.5">
+                  Personal Trainer • Beden Eğitimi Öğretmeni • 1996’dan Beri Tecrübe
+                </p>
+              </div>
+            </div>
+
+            <p class="text-sm sm:text-base text-gray-700 leading-relaxed">
+              Marmara Üniversitesi Beden Eğitimi ve Spor Yüksekokulu (BESYO) mezuniyetimin ardından <strong>1996 yılından bu yana</strong> binlerce kadın ve çocuğun sağlıklı gelişimine eşlik ettim. Sporu geçici bir heves olmaktan çıkarıp anatomiye saygılı, güvenli ve sürdürülebilir bir yaşam alışkanlığına dönüştürmeyi hedefliyorum.
+            </p>
+            <p class="text-sm sm:text-base text-gray-700 leading-relaxed mt-3">
+              <strong>Türkiye Cimnastik Federasyonu (TCF)</strong> onaylı Pilates ve Temel Cimnastik sertifikalarımla; ister <strong>Çengelköy’deki özel yerimizde</strong> ister <strong>evinizin konforunda</strong> tamamen size ve çocuğunuza özel birebir programlar uyguluyorum.
+            </p>
+
+            <div class="mt-6 pt-5 border-t border-forest/10 flex flex-wrap gap-2">
+              <span class="text-xs font-bold bg-white text-forest px-3 py-1.5 rounded-xl border border-forest/10">Marmara BESYO Mezunu</span>
+              <span class="text-xs font-bold bg-white text-forest px-3 py-1.5 rounded-xl border border-forest/10">1996’dan Beri Eğitmen</span>
+              <span class="text-xs font-bold bg-white text-coral px-3 py-1.5 rounded-xl border border-coral/20">TCF Pilates &amp; Cimnastik</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 grid sm:grid-cols-2 gap-4">
+            <div class="bg-sand p-5 rounded-3xl border border-forest/15">
+              <div class="w-10 h-10 rounded-xl bg-forest text-white flex items-center justify-center mb-3">
+                <i data-lucide="award" class="w-5 h-5 text-coral"></i>
+              </div>
+              <h4 class="font-display text-base font-extrabold text-forest">TCF Pilates Antrenörlük Sertifikası</h4>
+              <p class="text-xs text-gray-600 mt-1.5 leading-relaxed">
+                Türkiye Cimnastik Federasyonu onaylı Mat ve Reformer Pilates eğitmenlik yetkinliği ile omurga odaklı bilimsel ders akışı.
+              </p>
+            </div>
+
+            <div class="bg-sand p-5 rounded-3xl border border-forest/15">
+              <div class="w-10 h-10 rounded-xl bg-coral text-white flex items-center justify-center mb-3">
+                <i data-lucide="medal" class="w-5 h-5"></i>
+              </div>
+              <h4 class="font-display text-base font-extrabold text-forest">TCF Temel Cimnastik Sertifikası</h4>
+              <p class="text-xs text-gray-600 mt-1.5 leading-relaxed">
+                Çocuklarda esneklik, denge, koordinasyon ve doğru duruş gelişimini pedagojik oyunlarla destekleyen federasyon belgesi.
+              </p>
+            </div>
+
+            <div class="bg-sand p-5 rounded-3xl border border-forest/15">
+              <div class="w-10 h-10 rounded-xl bg-forest text-white flex items-center justify-center mb-3">
+                <i data-lucide="graduation-cap" class="w-5 h-5 text-coral"></i>
+              </div>
+              <h4 class="font-display text-base font-extrabold text-forest">Marmara Üniversitesi BESYO Diploması</h4>
+              <p class="text-xs text-gray-600 mt-1.5 leading-relaxed">
+                Egzersiz fizyolojisi, insan anatomisi, kinesiyoloji ve gelişim psikolojisi temelli 4 yıllık akademik lisans eğitimi.
+              </p>
+            </div>
+
+            <div class="bg-sand p-5 rounded-3xl border border-forest/15">
+              <div class="w-10 h-10 rounded-xl bg-coral text-white flex items-center justify-center mb-3">
+                <i data-lucide="shield-check" class="w-5 h-5"></i>
+              </div>
+              <h4 class="font-display text-base font-extrabold text-forest">Koruyucu Egzersiz &amp; Postür Uzmanlığı</h4>
+              <p class="text-xs text-gray-600 mt-1.5 leading-relaxed">
+                Bel-boyun fıtığı sonrası güvenli güçlenme, skolyoz farkındalığı ve hamilelik sonrası (postpartum) toparlanma protokolleri.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. 20 SANİYEDE PROGRAM BULUCU SİHİRBAZI & HİZMET BÖLGESİ
+    ========================================================== -->
+    <section id="program-bulucu" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-forest bg-white border border-forest/15 px-3.5 py-1.5 rounded-full">
+            <i data-lucide="wand-2" class="w-3.5 h-3.5 text-coral"></i>
+            Kişiselleştirilmiş Antrenman Planı
+          </span>
+          <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-forest mt-3 text-center">
+            20 Saniyede Size En Uygun Programı Oluşturalım
+          </h2>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-forest/15 shadow-sm">
+          <div class="grid md:grid-cols-3 gap-5">
+            <div>
+              <label class="block text-xs font-extrabold text-forest uppercase tracking-wider mb-2">1. Hedefiniz Nedir?</label>
+              <select id="wiz-goal" onchange="updateWizardResult()" class="w-full px-3.5 py-3 rounded-xl bg-sand border border-forest/15 text-sm font-semibold text-forest focus:outline-none focus:border-coral">
+                <option value="Kadın Reformer &amp; Sıkılaşma">Kadın: Reformer Pilates &amp; Sıkılaşma</option>
+                <option value="Postür &amp; Ağrısız Omurga">Kadın: Bel-Boyun &amp; Postür İyileştirme</option>
+                <option value="Hamilelik Sonrası Toparlanma">Kadın: Doğum Sonrası (Postpartum) Core</option>
+                <option value="Çocuk Temel Cimnastik (4-10 Yaş)">Çocuk: Temel Cimnastik &amp; Esneklik (4-10 Yaş)</option>
+                <option value="Çocuk Koordinasyon &amp; Postür (11-14 Yaş)">Çocuk: Ergenlik Postürü &amp; Koordinasyon</option>
+                <option value="Anne &amp; Çocuk Birlikte Antrenman">Anne &amp; Çocuk Birlikte Hareket Paketi</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold text-forest uppercase tracking-wider mb-2">2. Antrenman Yeri</label>
+              <select id="wiz-location" onchange="updateWizardResult()" class="w-full px-3.5 py-3 rounded-xl bg-sand border border-forest/15 text-sm font-semibold text-forest focus:outline-none focus:border-coral">
+                <option value="Çengelköy Yerimizde (Reformer &amp; Kule)">Çengelköy’deki Yerimizde (Reformer &amp; Tower)</option>
+                <option value="Evinizde / Sitenizde (Üsküdar Bölgesi)">Evinizde / Sitenizde (Ekipmanlı Birebir)</option>
+                <option value="Hibrit (Haftada 1 Yerimizde + 1 Evinizde)">Hibrit: Çengelköy Yerimizde + Evinizde</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold text-forest uppercase tracking-wider mb-2">3. Haftalık Tempo</label>
+              <select id="wiz-freq" onchange="updateWizardResult()" class="w-full px-3.5 py-3 rounded-xl bg-sand border border-forest/15 text-sm font-semibold text-forest focus:outline-none focus:border-coral">
+                <option value="Haftada 2 Ders (İdeal Başlangıç)">Haftada 2 Ders (İdeal &amp; Sürdürülebilir)</option>
+                <option value="Haftada 3 Ders (Hızlı Dönüşüm)">Haftada 3 Ders (Hızlı Postür &amp; Form)</option>
+                <option value="Haftada 1 Ders + Ev Ödevi Akışı">Haftada 1 Ders + Özel Ev Programı</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mt-6 p-5 rounded-2xl bg-sand border border-forest/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-coral">Önerilen hatbonFİT Programı</span>
+              <p id="wiz-summary" class="font-display text-base sm:text-lg font-extrabold text-forest mt-0.5">
+                Kadın: Reformer Pilates &amp; Sıkılaşma • Çengelköy’deki Yerimizde • Haftada 2 Ders
+              </p>
+              <p class="text-xs text-gray-600 mt-1">İlk ders öncesi ücretsiz postür değerlendirmesi ve hedef planlaması dahildir.</p>
+            </div>
+            <button type="button" onclick="sendWizardToWhatsApp()" class="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-forest hover:bg-forest-light text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer">
+              <i data-lucide="send" class="w-4 h-4 text-coral"></i>
+              <span>Bu Planla Ön Görüşme İste</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- HİZMET BÖLGESİ & ÇENGELKÖY STÜDYO DUYURUSU -->
+        <div id="hizmet-bolgesi" class="mt-8 bg-forest text-white rounded-3xl p-6 sm:p-8 shadow-md">
+          <div class="grid md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-7">
+              <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-coral bg-white/10 px-3 py-1 rounded-full">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                Çengelköy Yerimizde &amp; Üsküdar Hizmet Ağı
+              </span>
+              <h3 class="font-display text-xl sm:text-2xl font-extrabold mt-3">
+                Çengelköy’deki Özel Yerimizde de Antrenman Yapabilirsiniz
+              </h3>
+              <p class="text-sm text-white/85 mt-2 leading-relaxed">
+                Reformer &amp; Tower ekipmanlarımızla donatılmış, sakin ve hijyenik <strong>Çengelköy yerimizde</strong> birebir ders alabilir ya da Üsküdar genelinde evinizin/sitenizin konforunda antrenman planlayabilirsiniz.
+              </p>
+            </div>
+            <div class="md:col-span-5 flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-xl bg-coral text-white text-xs font-extrabold">Çengelköy (Yerimizde &amp; Evde)</span>
+              <span class="px-3 py-1.5 rounded-xl bg-white/10 text-white text-xs font-semibold">Beylerbeyi</span>
+              <span class="px-3 py-1.5 rounded-xl bg-white/10 text-white text-xs font-semibold">Kuzguncuk</span>
+              <span class="px-3 py-1.5 rounded-xl bg-white/10 text-white text-xs font-semibold">Altunizade</span>
+              <span class="px-3 py-1.5 rounded-xl bg-white/10 text-white text-xs font-semibold">Acıbadem</span>
+              <span class="px-3 py-1.5 rounded-xl bg-white/10 text-white text-xs font-semibold">Kandilli &amp; Küçüksu</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. ÜCRETSİZ ÖN GÖRÜŞME & İLETİŞİM FORMU
+    ========================================================== -->
+    <section id="on-gorusme" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white border-t border-forest/10">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-coral bg-coral-soft px-3.5 py-1.5 rounded-full">
+            <i data-lucide="calendar-check" class="w-3.5 h-3.5"></i>
+            Ücretsiz Tanışma &amp; Değerlendirme
+          </span>
+          <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-forest mt-3 text-center">
+            Sağlıklı ve Güçlü Bir Başlangıç İçin İlk Adımı Atın
+          </h2>
+          <p class="text-sm sm:text-base text-gray-600 mt-2 text-center">
+            Size veya çocuğunuza uygun gün, saat ve mekan (Çengelköy yerimizde veya evinizde) için bize ulaşın.
+          </p>
+        </div>
+
+        <form id="consultation-form" onsubmit="handleConsultationSubmit(event)" class="bg-sand rounded-3xl p-6 sm:p-8 border border-forest/15 shadow-sm space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="lead-name" class="block text-xs font-bold text-forest mb-1.5">Adınız Soyadınız *</label>
+              <input id="lead-name" type="text" required placeholder="Örn: Zeynep Yılmaz" class="w-full px-4 py-3 rounded-xl bg-white border border-forest/15 text-sm focus:outline-none focus:border-coral" />
+            </div>
+            <div>
+              <label for="lead-phone" class="block text-xs font-bold text-forest mb-1.5">Telefon / WhatsApp *</label>
+              <input id="lead-phone" type="tel" required placeholder="05XX XXX XX XX" class="w-full px-4 py-3 rounded-xl bg-white border border-forest/15 text-sm focus:outline-none focus:border-coral" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="lead-program" class="block text-xs font-bold text-forest mb-1.5">İlgilendiğiniz Program</label>
+              <select id="lead-program" class="w-full px-4 py-3 rounded-xl bg-white border border-forest/15 text-sm font-medium focus:outline-none focus:border-coral">
+                <option value="Kadın Reformer &amp; Mat Pilates">Kadın Reformer &amp; Mat Pilates</option>
+                <option value="Çocuk Temel Cimnastik &amp; Koordinasyon">Çocuk Temel Cimnastik &amp; Koordinasyon</option>
+                <option value="Omurga Sağlığı &amp; Postür Terapisi">Omurga Sağlığı &amp; Postür Terapisi</option>
+                <option value="Anne &amp; Çocuk Birlikte Seans">Anne &amp; Çocuk Birlikte Seans</option>
+              </select>
+            </div>
+            <div>
+              <label for="lead-place" class="block text-xs font-bold text-forest mb-1.5">Tercih Edilen Yer</label>
+              <select id="lead-place" class="w-full px-4 py-3 rounded-xl bg-white border border-forest/15 text-sm font-medium focus:outline-none focus:border-coral">
+                <option value="Çengelköy Yerimizde">Çengelköy’deki Yerimizde</option>
+                <option value="Evinizde / Sitenizde (Üsküdar)">Evinizde / Sitenizde (Üsküdar)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="lead-note" class="block text-xs font-bold text-forest mb-1.5">Notunuz (Varsa sağlık geçmişi veya çocuğunuzun yaşı)</label>
+            <textarea id="lead-note" rows="3" placeholder="Örn: 8 yaşındaki kızım için temel cimnastik veya bel fıtığı sonrası Reformer Pilates..." class="w-full px-4 py-3 rounded-xl bg-white border border-forest/15 text-sm focus:outline-none focus:border-coral"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <div class="text-xs text-gray-500">
+              E-posta: <a href="mailto:bilgi@hatbon.fit" class="font-bold text-forest hover:text-coral">bilgi@hatbon.fit</a> • Instagram &amp; WhatsApp: <span class="font-bold text-forest">@hatbonfit</span>
+            </div>
+            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-coral hover:bg-coral-hover text-white font-bold text-sm shadow-md transition cursor-pointer">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>Ücretsiz Ön Görüşme Talebi Gönder</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER + YÜKSEK KALİTELİ hatbonFİT LOCKUP + 1:1 beeNEO PARTNER PLAKASI
+  ========================================================== -->
+  <footer class="bg-[#0B1324] text-white pt-12 pb-10 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/10">
+        <!-- Yüksek Kaliteli hatbonFİT Marka Lockup -->
+        <div class="sm:col-span-2">
+          <div class="flex items-center gap-3.5">
+            <svg class="w-12 h-12 shrink-0" viewBox="0 0 176 176" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="176" height="176" rx="44" fill="url(#navForestBadgeGrad)" />
+              <rect x="1.5" y="1.5" width="173" height="173" rx="42.5" stroke="#FAF8F5" stroke-opacity="0.25" stroke-width="3" />
+              <g transform="translate(16, 16) scale(3)">
+                <path d="M36.5 14.5C33.4 10.5 28.6 8 23.2 8C14.3 8 7 15.3 7 24.2C7 33.1 14.3 40.4 23.2 40.4C29.8 40.4 35.4 36.4 37.9 30.7" stroke="#FAF8F5" stroke-opacity="0.28" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M15.5 14.5V33.5" stroke="#FAF8F5" stroke-width="3" stroke-linecap="round" />
+                <path d="M15.5 24H25.5C29.4 24 32 21.8 32 18.8C32 15.9 29.4 14.5 25.5 14.5H21.5V33.5" stroke="#FAF8F5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M21.5 28.5H29.5" stroke="#E05A47" stroke-width="2.8" stroke-linecap="round" />
+                <circle cx="35.8" cy="24" r="3.2" fill="#E05A47" />
+              </g>
+            </svg>
+            <div>
+              <div class="font-display text-2xl sm:text-3xl tracking-tight">
+                <span class="font-bold text-white">hatbon</span><span class="font-extrabold text-coral">FİT</span>
+              </div>
+              <div class="flex items-center gap-1.5 mt-1">
+                <span class="w-6 h-1 rounded-full bg-coral"></span>
+                <span class="w-16 h-1 rounded-full bg-white/20"></span>
+              </div>
+            </div>
+          </div>
+          <p class="text-sm text-white/75 mt-4 max-w-md leading-relaxed">
+            <strong>Hatice Batur Önal</strong> — 1996’dan beri tecrübe, Marmara BESYO mezunu ve TCF sertifikalı eğitmen. Çengelköy’deki yerimizde ve Üsküdar genelinde kadınlara ve çocuklara özel Pilates &amp; Temel Cimnastik.
+          </p>
+        </div>
+
+        <!-- İletişim -->
+        <div>
+          <h4 class="font-display text-sm font-extrabold text-coral uppercase tracking-wider mb-3">İletişim &amp; Sosyal</h4>
+          <ul class="space-y-2 text-sm text-white/80">
+            <li>Web: <a href="https://hatbon.fit" target="_blank" rel="noopener" class="hover:text-white font-semibold">hatbon.fit</a></li>
+            <li>E-posta: <a href="mailto:bilgi@hatbon.fit" class="hover:text-white font-semibold">bilgi@hatbon.fit</a></li>
+            <li>Instagram: <a href="https://instagram.com/hatbonfit" target="_blank" rel="noopener" class="hover:text-white font-semibold">@hatbonfit</a></li>
+            <li>WhatsApp: <span class="font-semibold">@hatbonfit</span></li>
+          </ul>
+        </div>
+
+        <!-- Hızlı Araçlar -->
+        <div>
+          <h4 class="font-display text-sm font-extrabold text-coral uppercase tracking-wider mb-3">Kurumsal Dosyalar</h4>
+          <div class="space-y-2">
+            <button type="button" onclick="openVCardModal()" class="w-full text-left text-sm text-white/80 hover:text-white flex items-center gap-2 cursor-pointer">
+              <i data-lucide="qr-code" class="w-4 h-4 text-coral"></i>
+              <span>Dijital Kartvizit &amp; Logo Merkezi</span>
+            </button>
+            <button type="button" onclick="downloadVCard()" class="w-full text-left text-sm text-white/80 hover:text-white flex items-center gap-2 cursor-pointer">
+              <i data-lucide="download" class="w-4 h-4 text-coral"></i>
+              <span>Rehbere Kaydet (.vcf)</span>
+            </button>
+            <button type="button" onclick="downloadMainPNG(true)" class="w-full text-left text-sm text-white/80 hover:text-white flex items-center gap-2 cursor-pointer">
+              <i data-lucide="image" class="w-4 h-4 text-coral"></i>
+              <span>hatbonFİT Logo PNG İndir</span>
+            </button>
+            <button type="button" onclick="downloadLogoSVG()" class="w-full text-left text-sm text-white/80 hover:text-white flex items-center gap-2 cursor-pointer">
+              <i data-lucide="file-code" class="w-4 h-4 text-coral"></i>
+              <span>hatbonFİT Logo SVG İndir</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           1:1 ORIGINAL beeNEO biz TEKNOLOJİ PARTNERİ PLAKASI
+      ========================================================== -->
+      <div class="mt-8 flex flex-col items-center justify-center">
+        <a href="https://beeneo.biz" target="_blank" rel="noopener" aria-label="Teknoloji Partneri beeNEO biz"
+           class="inline-flex items-center justify-between gap-4 sm:gap-6 bg-[#FFFFFF] border-2 border-[#D8C7A8] rounded-3xl px-5 sm:px-7 py-3.5 shadow-lg hover:scale-[1.01] transition-transform max-w-full">
+          <div class="text-right leading-tight">
+            <div class="text-[10px] sm:text-[11px] font-bold tracking-[0.12em] text-[#7A7D85] uppercase">
+              TEKNOLOJİ PARTNERİ
+            </div>
+            <div class="text-xs sm:text-sm font-semibold text-[#09152E] mt-0.5">
+              Dijital Mimari &amp; Altyapı
+            </div>
+          </div>
+
+          <!-- Orijinal beeNEO biz 4'lü Waben-Logo & Typografie (1:1) -->
+          <svg class="h-11 sm:h-12 w-auto shrink-0" viewBox="0 0 235 84" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="beeNEO biz Original Logo">
+            <g transform="translate(26, 35) rotate(11)">
+              <polygon points="40,-13.86 32,0 16,0 8,-13.86 16,-27.71 32,-27.71"
+                       fill="#FFFFFF" stroke="#09152E" stroke-width="5.2" stroke-linejoin="round" stroke-linecap="round"/>
+              <polygon points="16,0 8,13.86 -8,13.86 -16,0 -8,-13.86 8,-13.86"
+                       fill="#FFFFFF" stroke="#09152E" stroke-width="5.2" stroke-linejoin="round" stroke-linecap="round"/>
+              <polygon points="16,27.71 8,41.57 -8,41.57 -16,27.71 -8,13.86 8,13.86"
+                       fill="#FFFFFF" stroke="#09152E" stroke-width="5.2" stroke-linejoin="round" stroke-linecap="round"/>
+              <polygon points="40,13.86 32,27.71 16,27.71 8,13.86 16,0 32,0"
+                       fill="#FFFFFF" stroke="#F04E3E" stroke-width="5.2" stroke-linejoin="round" stroke-linecap="round"/>
+              <line x1="8" y1="13.86" x2="-8" y2="13.86"
+                    stroke="#F04E3E" stroke-width="5.2" stroke-linecap="round"/>
+            </g>
+
+            <text x="80" y="45"
+                  font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif"
+                  font-size="37"
+                  letter-spacing="-0.8">
+              <tspan fill="#09152E" font-weight="800">bee</tspan><tspan fill="#F04E3E" font-weight="500" letter-spacing="0.2">NEO</tspan>
+            </text>
+
+            <text x="82" y="70"
+                  font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif"
+                  font-size="24"
+                  font-weight="600"
+                  letter-spacing="-0.2"
+                  fill="#09152E">
+              biz
+            </text>
+          </svg>
+        </a>
+
+        <p class="text-[11px] text-white/50 mt-5 text-center">
+          © 2026 hatbonFİT — Hatice Batur Önal. Tüm Hakları Saklıdır.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       DİJİTAL KARTVİZİT & YÜKSEK ÇÖZÜNÜRLÜKLÜ LOGO İNDİRME MODALI
+  ========================================================== -->
+  <div id="vcard-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 border border-forest/15 shadow-2xl relative my-auto">
+      <button type="button" onclick="closeVCardModal()" aria-label="Kapat" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-sand hover:bg-sand-dark text-forest flex items-center justify-center cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <!-- Yüksek Kaliteli Tam Marka Kilidi Önizlemesi -->
+      <div class="bg-sand rounded-2xl p-4 border border-forest/10 flex items-center justify-center">
+        <svg id="highres-brand-logo" class="w-full max-w-xs h-auto" viewBox="0 0 800 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="modalForestGrad" x1="48" y1="56" x2="224" y2="232" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#234E48" />
+              <stop offset="55%" stop-color="#1B4332" />
+              <stop offset="100%" stop-color="#122E22" />
+            </linearGradient>
+          </defs>
+          <rect x="48" y="56" width="176" height="176" rx="44" fill="url(#modalForestGrad)" />
+          <rect x="49.25" y="57.25" width="173.5" height="173.5" rx="42.75" stroke="#FAF8F5" stroke-opacity="0.2" stroke-width="2.5" />
+          <g transform="translate(64, 72) scale(3)">
+            <path d="M36.5 14.5C33.4 10.5 28.6 8 23.2 8C14.3 8 7 15.3 7 24.2C7 33.1 14.3 40.4 23.2 40.4C29.8 40.4 35.4 36.4 37.9 30.7" stroke="#FAF8F5" stroke-opacity="0.28" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M15.5 14.5V33.5" stroke="#FAF8F5" stroke-width="3" stroke-linecap="round" />
+            <path d="M15.5 24H25.5C29.4 24 32 21.8 32 18.8C32 15.9 29.4 14.5 25.5 14.5H21.5V33.5" stroke="#FAF8F5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M21.5 28.5H29.5" stroke="#E05A47" stroke-width="2.8" stroke-linecap="round" />
+            <circle cx="35.8" cy="24" r="3.2" fill="#E05A47" />
+          </g>
+          <text x="256" y="148" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-size="76" letter-spacing="-1.5">
+            <tspan fill="#1B4332" font-weight="700">hatbon</tspan><tspan fill="#E05A47" font-weight="800" letter-spacing="0.5">FİT</tspan>
+          </text>
+          <rect x="258" y="168" width="64" height="4.5" rx="2.25" fill="#E05A47" />
+          <rect x="330" y="168" width="180" height="4.5" rx="2.25" fill="#1B4332" fill-opacity="0.18" />
+          <text x="258" y="203" font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-weight="700" font-size="21" fill="#1B4332">
+            Hatice Batur Önal
+          </text>
+          <text x="258" y="230" font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-weight="500" font-size="16.5" fill="#4B5563">
+            Kadın &amp; Çocuk Personal Trainer • hatbon.fit
+          </text>
+        </svg>
+      </div>
+
+      <div class="mt-4 bg-sand rounded-2xl p-3.5 space-y-2 text-xs sm:text-sm border border-forest/10">
+        <div class="flex items-center justify-between">
+          <span class="text-gray-500">Web &amp; E-Posta:</span>
+          <span class="font-bold text-forest">hatbon.fit • bilgi@hatbon.fit</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-gray-500">Instagram &amp; WhatsApp:</span>
+          <span class="font-bold text-coral">@hatbonfit</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-gray-500">Uzmanlık &amp; Konum:</span>
+          <span class="font-bold text-forest">TCF Sertifikalı • Çengelköy &amp; Üsküdar</span>
+        </div>
+      </div>
+
+      <!-- Yüksek Çözünürlüklü Logo & Kartvizit İndirme Butonları -->
+      <div class="mt-4 grid grid-cols-2 gap-2">
+        <button type="button" onclick="downloadMainPNG(true)" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-coral hover:bg-coral-hover text-white text-xs font-bold transition cursor-pointer">
+          <i data-lucide="image" class="w-4 h-4"></i>
+          <span>Logo PNG (Şeffaf)</span>
+        </button>
+        <button type="button" onclick="downloadLogoSVG()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-forest hover:bg-forest-light text-white text-xs font-bold transition cursor-pointer">
+          <i data-lucide="file-code" class="w-4 h-4 text-coral"></i>
+          <span>Logo SVG (Vektör)</span>
+        </button>
+        <button type="button" onclick="downloadSquareIconPNG()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-sand hover:bg-sand-dark text-forest border border-forest/15 text-xs font-bold transition cursor-pointer">
+          <i data-lucide="instagram" class="w-4 h-4 text-coral"></i>
+          <span>Profil İkonu (1080px)</span>
+        </button>
+        <button type="button" onclick="downloadVCard()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-sand hover:bg-sand-dark text-forest border border-forest/15 text-xs font-bold transition cursor-pointer">
+          <i data-lucide="user-plus" class="w-4 h-4 text-coral"></i>
+          <span>Rehbere Kaydet (.vcf)</span>
+        </button>
+      </div>
+
+      <button type="button" onclick="copyContactInfo()" class="mt-2 w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white hover:bg-sand text-forest border border-forest/15 text-xs font-bold transition cursor-pointer">
+        <i data-lucide="copy" class="w-3.5 h-3.5 text-coral"></i>
+        <span>İletişim Bilgilerini Panoya Kopyala</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: 1:1 REFORMER + TOWER BİYOMEKANİK MOTORU & UI
+  ========================================================== -->
+  <script>
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const text = document.getElementById('toast-message');
+      if (!box || !text) return;
+      text.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3600);
+    }
+
+    // ---------------------------------------------------------
+    // 1. 1:1 PİLATES REFORMER + KULE (TOWER) BİYOMEKANİK MOTORU
+    // ---------------------------------------------------------
+    const reformerState = {
+      mode: 'yaydrop',
+      resistance: 'medium',
+      manualSpringOverride: false,
+      showTower: true,
+      showGuides: true,
+      tempo: 'slow',
+      playing: true,
+      phase: 0.25,
+      cycleCount: 0,
+      lastTimestamp: null,
+      inViewport: true
+    };
+
+    // Sabit 1:1 Antropometrik Kemik Uzunlukları (px)
+    const BONES = {
+      thigh: 126,
+      shin: 124,
+      torso: 146,
+      upperArm: 82,
+      forearm: 76
+    };
+
+    const MODE_META = {
+      yaydrop: {
+        label: 'Yay Drop',
+        cueIn: 'Nefes Alarak Kule Barıyla Dikleş',
+        cueOut: 'Nefes Vererek Omurga Artikülasyonu & Kademeli Yay İnişi',
+        benefit: 'Hedef: Derin Core, Omurga Artikülasyonu & Yay Kontrolü'
+      },
+      kaydirma: {
+        label: 'Kaydırma',
+        cueIn: 'Nefes Alarak Dizleri Kontrollü Bük & Taşıyıcıyı Geri Al',
+        cueOut: 'Nefes Vererek Footbar’ı İt & Taşıyıcıyı Sola Kaydır',
+        benefit: 'Hedef: Quadriceps, Kalça & Diz Hizalaması'
+      },
+      longstretch: {
+        label: 'Long Stretch',
+        cueIn: 'Nefes Alarak Omuzları Footbar Üzerine Taşı',
+        cueOut: 'Nefes Vererek Gövdeyi Tek Parça Geriye Kaydır',
+        benefit: 'Hedef: Tam Vücut Plank, Omuz Stabilitesi & Core'
+      },
+      armpull: {
+        label: 'Arm & Core Pull',
+        cueIn: 'Nefes Alarak Kolları Öne Uzat & Omurgayı Uzat',
+        cueOut: 'Nefes Vererek Kayışları Kalça Yanına Çek',
+        benefit: 'Hedef: Sırt Kasları, Triceps & Dik Duruş'
+      },
+      teaser: {
+        label: 'Teaser V-Core',
+        cueIn: 'Nefes Alarak V-Duruşta Dengeyi Koru',
+        cueOut: 'Nefes Vererek Karın Merkeziyle Yüksel',
+        benefit: 'Hedef: İleri Seviye Karın Merkezi & Denge'
+      },
+      kneestretch: {
+        label: 'Knee Stretch',
+        cueIn: 'Nefes Alarak Dizleri Göğse Doğru Çek',
+        cueOut: 'Nefes Vererek Taşıyıcıyı Alt Karınla Geri İt',
+        benefit: 'Hedef: Alt Karın, Kalça & Pelvik Kontrol'
+      },
+      mermaid: {
+        label: 'Mermaid',
+        cueIn: 'Nefes Alarak Yan Kaburgaları Aç & Uzan',
+        cueOut: 'Nefes Vererek Merkezden Dikleş',
+        benefit: 'Hedef: Yanal Omurga Esnekliği & Nefes Kapasitesi'
+      },
+      pushthrough: {
+        label: 'Push-Through',
+        cueIn: 'Nefes Alarak Kule Barıyla Göğüs Kafesini Aç',
+        cueOut: 'Nefes Vererek Barı Öne İt & Sırtı Esnet',
+        benefit: 'Hedef: Omuz Mobilitesi & Torakal Omurga Açılışı'
+      },
+      legsprings: {
+        label: 'Tower Leg Springs',
+        cueIn: 'Nefes Alarak Bacakları Yukarı Kontrollü Kaldır',
+        cueOut: 'Nefes Vererek Pelvisi Sabit Tutup Bacakları İndir',
+        benefit: 'Hedef: Arka Zincir, İç Bacak & Pelvik Stabilite'
+      }
+    };
+
+    function naturalPilatesEase(phase) {
+      return 0.5 - 0.5 * Math.cos(phase * Math.PI * 2);
+    }
+
+    function solveTwoBoneIK(ax, ay, bx, by, L1, L2, bendDir) {
+      const dx = bx - ax;
+      const dy = by - ay;
+      const minD = Math.abs(L1 - L2) + 1;
+      const maxD = L1 + L2 - 0.5;
+      const rawD = Math.hypot(dx, dy) || 0.001;
+      const d = Math.max(minD, Math.min(maxD, rawD));
+
+      const cosAlpha = Math.max(-1, Math.min(1, (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d)));
+      const alpha = Math.acos(cosAlpha);
+      const baseAngle = Math.atan2(dy, dx);
+      const jointAngle = baseAngle + bendDir * alpha;
+
+      const jx = ax + L1 * Math.cos(jointAngle);
+      const jy = ay + L1 * Math.sin(jointAngle);
+
+      const cosKnee = Math.max(-1, Math.min(1, (L1 * L1 + L2 * L2 - d * d) / (2 * L1 * L2)));
+      const deg = Math.round((Math.acos(cosKnee) * 180) / Math.PI);
+      return { jx, jy, deg };
+    }
+
+    function scrollSketchStrip(delta) {
+      const strip = document.getElementById('sketch-gallery-strip');
+      if (strip) {
+        strip.scrollBy({ left: delta, behavior: 'smooth' });
+      }
+    }
+
+    function setReformerMode(mode) {
+      if (!MODE_META[mode]) return;
+      reformerState.mode = mode;
+      reformerState.phase = 0.2;
+      reformerState.cycleCount = 0;
+
+      if (mode === 'yaydrop' && !reformerState.manualSpringOverride) {
+        reformerState.resistance = 'heavy';
+        updateSpringButtonsUI('heavy');
+      }
+
+      document.querySelectorAll('.sketch-card').forEach(card => {
+        const isSelected = card.dataset.sketchMode === mode;
+        const titleEl = card.querySelector('p:first-of-type');
+        if (isSelected) {
+          card.classList.remove('border', 'border-forest/15');
+          card.classList.add('border-2', 'border-coral', 'shadow-xs');
+          if (titleEl) {
+            titleEl.classList.remove('text-forest');
+            titleEl.classList.add('text-coral');
+          }
+          card.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        } else {
+          card.classList.remove('border-2', 'border-coral', 'shadow-xs');
+          card.classList.add('border', 'border-forest/15');
+          if (titleEl) {
+            titleEl.classList.remove('text-coral');
+            titleEl.classList.add('text-forest');
+          }
+        }
+      });
+
+      renderReformerFrame(naturalPilatesEase(reformerState.phase));
+    }
+
+    function updateSpringButtonsUI(level) {
+      ['light', 'medium', 'heavy'].forEach(lvl => {
+        const btn = document.getElementById(`spring-${lvl}`);
+        if (!btn) return;
+        btn.className = lvl === level
+          ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-coral text-white shadow-xs transition cursor-pointer'
+          : 'px-2.5 py-1 rounded-lg text-xs font-semibold text-gray-600 hover:text-forest transition cursor-pointer';
+      });
+    }
+
+    function setSpringResistance(level) {
+      reformerState.resistance = level;
+      reformerState.manualSpringOverride = true;
+      updateSpringButtonsUI(level);
+      renderReformerFrame(naturalPilatesEase(reformerState.phase));
+    }
+
+    function togglePilatesTower() {
+      reformerState.showTower = !reformerState.showTower;
+      const towerEl = document.getElementById('pilates-tower-assembly');
+      const guideEl = document.getElementById('tower-height-guide');
+      const labelEl = document.getElementById('ref-tower-label');
+      if (towerEl) towerEl.style.opacity = reformerState.showTower ? '1' : '0';
+      if (guideEl) guideEl.style.opacity = reformerState.showTower ? '1' : '0';
+      if (labelEl) labelEl.textContent = reformerState.showTower ? 'Kule: Açık' : 'Kule: Kapalı';
+      renderReformerFrame(naturalPilatesEase(reformerState.phase));
+    }
+
+    function toggleProportionGuides() {
+      reformerState.showGuides = !reformerState.showGuides;
+      const guidesEl = document.getElementById('proportion-guides');
+      const labelEl = document.getElementById('ref-guides-label');
+      if (guidesEl) guidesEl.setAttribute('opacity', reformerState.showGuides ? '1' : '0');
+      if (labelEl) labelEl.textContent = reformerState.showGuides ? 'Ölçüler: Açık' : 'Ölçüler: Kapalı';
+    }
+
+    function toggleReformerTempo() {
+      reformerState.tempo = reformerState.tempo === 'slow' ? 'flow' : 'slow';
+      const labelEl = document.getElementById('ref-tempo-label');
+      if (labelEl) labelEl.textContent = reformerState.tempo === 'slow' ? 'Yavaş Nefes' : 'Akıcı Tempo';
+    }
+
+    function toggleReformerPlay() {
+      reformerState.playing = !reformerState.playing;
+      const btn = document.getElementById('ref-play-btn');
+      if (btn) {
+        btn.innerHTML = reformerState.playing
+          ? '<i data-lucide="pause" class="w-3.5 h-3.5"></i><span>Duraklat</span>'
+          : '<i data-lucide="play" class="w-3.5 h-3.5"></i><span>Devam Et</span>';
+        if (window.lucide) lucide.createIcons();
+      }
+      if (reformerState.playing) {
+        reformerState.lastTimestamp = null;
+        requestAnimationFrame(animateReformer);
+      }
+    }
+
+    function buildSpringZigzag(x1, y1, x2, y2, coils, amp) {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const len = Math.hypot(dx, dy) || 1;
+      const ux = dx / len;
+      const uy = dy / len;
+      const nx = -uy;
+      const ny = ux;
+
+      let d = `M ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+      for (let i = 1; i < coils; i++) {
+        const frac = i / coils;
+        const side = i % 2 === 0 ? 1 : -1;
+        const px = x1 + dx * frac + nx * amp * side;
+        const py = y1 + dy * frac + ny * amp * side;
+        d += ` L ${px.toFixed(1)} ${py.toFixed(1)}`;
+      }
+      d += ` L ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+      return d;
+    }
+
+    function renderReformerSprings(carriageRightX) {
+      const layer = document.getElementById('reformer-springs-layer');
+      if (!layer) return;
+      const anchorX = 776;
+      const count = reformerState.resistance === 'light' ? 1 : reformerState.resistance === 'medium' ? 2 : 3;
+      const colors = ['#E05A47', '#2D6A4F', '#1B4332'];
+      let html = '';
+
+      for (let i = 0; i < count; i++) {
+        const y = 254 + i * 6;
+        const pathD = buildSpringZigzag(carriageRightX, y, anchorX, y, 16, 3.2);
+        html += `<path d="${pathD}" fill="none" stroke="${colors[i]}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>`;
+      }
+      layer.innerHTML = html;
+    }
+
+    function drawWomanLimb(x1, y1, x2, y2, width, color) {
+      return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${color}" stroke-width="${width}" stroke-linecap="round"/>`;
+    }
+
+    function renderReformerFrame(p) {
+      const mode = reformerState.mode;
+      const meta = MODE_META[mode] || MODE_META.yaydrop;
+
+      const carriageGroup = document.getElementById('carriage-group');
+      const humanLayer = document.getElementById('human-figure');
+      const strapsLayer = document.getElementById('straps-layer');
+      const towerRigging = document.getElementById('tower-dynamic-rigging');
+      const telemetryText = document.getElementById('svg-telemetry-text');
+      const breathCueEl = document.getElementById('breath-cue-text');
+      const benefitBadgeEl = document.getElementById('exercise-benefit-badge');
+
+      if (!carriageGroup || !humanLayer || !strapsLayer) return;
+
+      let carriageDx = 95;
+      let kneeDeg = 150;
+      let humanHtml = '';
+      let strapsHtml = '';
+      let towerHtml = '';
+
+      // Varsayılan kule yay görünümü
+      if (reformerState.showTower) {
+        const defaultTowerSpring = buildSpringZigzag(192, -16, 192, 62, 10, 3);
+        towerHtml = `
+          <path d="${defaultTowerSpring}" fill="none" stroke="#E05A47" stroke-width="2" stroke-linecap="round"/>
+          <line x1="172" y1="62" x2="212" y2="62" stroke="#9C7A54" stroke-width="5" stroke-linecap="round"/>
+        `;
+      }
+
+      if (mode === 'yaydrop') {
+        carriageDx = 95;
+        const hipX = 485 + carriageDx;
+        const hipY = 212;
+        const footX = 334 + carriageDx;
+        const footY = 212;
+
+        // Sabit kemik uzunluklu diz (oturuşta hafif bükülü)
+        const legIK = solveTwoBoneIK(hipX, hipY, footX, footY, BONES.thigh, BONES.shin, -1);
+        kneeDeg = legIK.deg;
+
+        // Omurga artikülasyonu: p=0 dik oturuş, p=1 arkaya kontrollü yay inişi
+        const leanAngle = (-72 + p * 46) * (Math.PI / 180);
+        const shoulderX = hipX + BONES.torso * Math.cos(leanAngle);
+        const shoulderY = hipY + BONES.torso * Math.sin(leanAngle);
+
+        const headX = shoulderX + 22 * Math.cos(leanAngle - 0.15);
+        const headY = shoulderY + 22 * Math.sin(leanAngle - 0.15);
+
+        // Roll-Down Bar (Kuleye bağlı)
+        const handX = shoulderX - 102;
+        const handY = shoulderY + 22;
+        const armIK = solveTwoBoneIK(shoulderX, shoulderY, handX, handY, BONES.upperArm, BONES.forearm, 1);
+
+        const springCount = reformerState.resistance === 'light' ? 1 : reformerState.resistance === 'medium' ? 2 : 3;
+        const towerSpring1 = buildSpringZigzag(228, -16, handX, handY, 16, 3.5);
+        const towerSpring2 = buildSpringZigzag(152, -16, handX - 6, handY + 2, 16, 3.2);
+
+        towerHtml = `
+          <path d="${towerSpring1}" fill="none" stroke="#E05A47" stroke-width="2.3" stroke-linecap="round"/>
+          ${springCount >= 2 ? `<path d="${towerSpring2}" fill="none" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round"/>` : ''}
+          <line x1="${(handX - 10).toFixed(1)}" y1="${(handY - 6).toFixed(1)}" x2="${(handX + 8).toFixed(1)}" y2="${(handY + 6).toFixed(1)}" stroke="#8C6A46" stroke-width="6" stroke-linecap="round"/>
+        `;
+
+        humanHtml = `
+          ${drawWomanLimb(hipX, hipY, legIK.jx, legIK.jy, 15, '#1B4332')}
+          ${drawWomanLimb(legIK.jx, legIK.jy, footX, footY, 12, '#1B4332')}
+          <path d="M ${hipX.toFixed(1)} ${hipY.toFixed(1)} Q ${((hipX + shoulderX) / 2 - p * 14).toFixed(1)} ${((hipY + shoulderY) / 2 + p * 12).toFixed(1)} ${shoulderX.toFixed(1)} ${shoulderY.toFixed(1)}"
+                fill="none" stroke="#E05A47" stroke-width="20" stroke-linecap="round"/>
+          <circle cx="${headX.toFixed(1)}" cy="${headY.toFixed(1)}" r="15" fill="#F1C2A6" stroke="#1B4332" stroke-width="1.6"/>
+          <circle cx="${(headX + 12).toFixed(1)}" cy="${(headY - 8).toFixed(1)}" r="7.5" fill="#1B4332"/>
+          ${drawWomanLimb(shoulderX, shoulderY, armIK.jx, armIK.jy, 10, '#F1C2A6')}
+          ${drawWomanLimb(armIK.jx, armIK.jy, handX, handY, 9, '#F1C2A6')}
+          <circle cx="${handX.toFixed(1)}" cy="${handY.toFixed(1)}" r="5" fill="#E05A47"/>
+        `;
+      } else if (mode === 'kaydirma') {
+        // Footwork: Taşıyıcı sola kayar (115 -> 76)
+        carriageDx = 115 - p * 39;
+        const headX = 285 + carriageDx;
+        const headY = 201;
+        const shoulderX = 336 + carriageDx;
+        const shoulderY = 212;
+        const hipX = 482 + carriageDx;
+        const hipY = 214;
+        const footX = 802;
+        const footY = 182;
+
+        const legIK = solveTwoBoneIK(hipX, hipY, footX, footY, BONES.thigh, BONES.shin, -1);
+        kneeDeg = legIK.deg;
+
+        humanHtml = `
+          ${drawWomanLimb(hipX, hipY, legIK.jx, legIK.jy, 15, '#1B4332')}
+          ${drawWomanLimb(legIK.jx, legIK.jy, footX, footY, 12, '#1B4332')}
+          <line x1="${shoulderX.toFixed(1)}" y1="${shoulderY}" x2="${hipX.toFixed(1)}" y2="${hipY}" stroke="#E05A47" stroke-width="20" stroke-linecap="round"/>
+          <line x1="${shoulderX.toFixed(1)}" y1="${shoulderY + 3}" x2="${(hipX - 10).toFixed(1)}" y2="${hipY + 4}" stroke="#F1C2A6" stroke-width="9.5" stroke-linecap="round"/>
+          <circle cx="${headX.toFixed(1)}" cy="${headY}" r="15" fill="#F1C2A6" stroke="#1B4332" stroke-width="1.6"/>
+          <circle cx="${(headX - 13).toFixed(1)}" cy="${headY - 4}" r="7.5" fill="#1B4332"/>
+          <circle cx="${footX}" cy="${footY}" r="6" fill="#E05A47"/>
+        `;
+      } else if (mode === 'longstretch') {
+        // Plank pozisyonu: Eller Footbar'da, ayaklar omuzlukta
+        carriageDx = 85 - p * 62;
+        const footX = 330 + carriageDx;
+        const footY = 205;
+        const handX = 803;
+        const handY = 180;
+
+        // Sabit kemik uzunluklarıyla bacak + gövde hattı
+        const ankleToHip = BONES.thigh + BONES.shin - 14;
+        const hipX = footX + ankleToHip * 0.985;
+        const hipY = footY - ankleToHip * 0.14;
+        const legIK = solveTwoBoneIK(hipX, hipY, footX, footY, BONES.thigh, BONES.shin, -1);
+        kneeDeg = legIK.deg;
+
+        const shoulderX = hipX + BONES.torso * 0.97;
+        const shoulderY = hipY - BONES.torso * 0.21;
+        const headX = shoulderX + 24;
+        const headY = shoulderY - 9;
+
+        const armIK = solveTwoBoneIK(shoulderX, shoulderY, handX, handY, BONES.upperArm, BONES.forearm, 1);
+
+        humanHtml = `
+          ${drawWomanLimb(hipX, hipY, legIK.jx, legIK.jy, 15, '#1B4332')}
+          ${drawWomanLimb(legIK.jx, legIK.jy, footX, footY, 12, '#1B4332')}
+          <line x1="${hipX.toFixed(1)}" y1="${hipY.toFixed(1)}" x2="${shoulderX.toFixed(1)}" y2="${shoulderY.toFixed(1)}" stroke="#E05A47" stroke-width="20" stroke-linecap="round"/>
+          <circle cx="${headX.toFixed(1)}" cy="${headY.toFixed(1)}" r="15" fill="#F1C2A6" stroke="#1B4332" stroke-width="1.6"/>
+          <circle cx="${(headX - 11).toFixed(1)}" cy="${(headY - 10).toFixed(1)}" r="7.5" fill="#1B4332"/>
+          ${drawWomanLimb(shoulderX, shoulderY, armIK.jx, armIK.jy, 10, '#F1C2A6')}
+          ${drawWomanLimb(armIK.jx, armIK.jy, handX, handY, 9, '#F1C2A6')}
+        `;
+      } else if (mode === 'armpull') {
+        // Dizüstü kuleye/kayışa dönük kol çekişi
+        carriageDx = 65 + p * 45;
+        const kneeX = 415 + carriageDx;
+        const kneeY = 216;
+        const ankleX = 335 + carriageDx;
+        const ankleY = 216;
+        const hipX = kneeX;
+        const hipY = kneeY - BONES.thigh + 28;
+        const shoulderX = hipX;
+        const shoulderY = hipY - BONES.torso + 24;
+        const headX = shoulderX;
+        const headY = shoulderY - 24;
+        kneeDeg = 90;
+
+        const handX = shoulderX - 95 + p * 125;
+        const handY = shoulderY + 46 + p * 22;
+        const armIK = solveTwoBoneIK(shoulderX, shoulderY, handX, handY, BONES.upperArm, BONES.forearm, -1);
+
+        strapsHtml = `<line x1="141" y1="135" x2="${handX.toFixed(1)}" y2="${handY.toFixed(1)}" stroke="#E05A47" stroke-width="2.2" stroke-dasharray="4 2"/>`;
+
+        humanHtml = `
+          ${drawWomanLimb(ankleX, ankleY, kneeX, kneeY, 12, '#1B4332')}
+          ${drawWomanLimb(kneeX, kneeY, hipX, hipY, 15, '#1B4332')}
+          <line x1="${hipX.toFixed(1)}" y1="${hipY.toFixed(1)}" x2="${shoulderX.toFixed(1)}" y2="${shoulderY.toFixed(1)}" stroke="#E05A47" stroke-width="20" stroke-linecap="round"/>
+          <circle cx="${headX.toFixed(1)}" cy="${headY.toFixed(1)}" r="15" fill="#F1C2A6" stroke="#1B4332" stroke-width="1.6"/>
+          <circle cx="${(headX + 12).toFixed(1)}" cy="${(headY - 6).toFixed(1)}" r="7.5" fill="#1B4332"/>
+          ${drawWomanLimb(shoulderX, shoulderY, armIK.jx, armIK.jy, 10, '#F1C2A6')}
+          ${drawWomanLimb(armIK.jx, armIK.jy, handX, handY, 9, '#F1C2A6')}
+          <circle cx="${handX.toFixed(1)}" cy="${handY.toFixed(1)}" r="5" fill="#E05A47"/>
+        `;
+      } else if (mode === 'teaser') {
+        // V-Duruş (Teaser)
+        carriageDx = 75 + p * 25;
+        const hipX = 415 + carriageDx;
+        const hipY = 212;
+        const torsoAngle = (-132 + p * 14) * (Math.PI / 180);
+        const legAngle = (-36 - p * 12) * (Math.PI / 180);
+
+        const shoulderX = hipX + BONES.torso * Math.cos(torsoAngle);
+        const shoulderY = hipY + BONES.torso * Math.sin(torsoAngle);
+        const headX = shoulderX + 22 * Math.cos(torsoAngle);
+        const headY = shoulderY + 22 * Math.sin(torsoAngle);
+
+        const kneeX = hipX + BONES.thigh * Math.cos(legAngle);
+        const kneeY = hipY + BONES.thigh * Math.sin(legAngle);
+        const ankleX = kneeX + BONES.shin * Math.cos(legAngle);
+        const ankleY = kneeY + BONES.shin * Math.sin(legAngle);
+        kneeDeg = 178;
+
+        const handX = shoulderX + 132 * Math.cos(legAngle + 0.08);
+        const handY = shoulderY + 132 * Math.sin(legAngle + 0.08);
+
+        strapsHtml = `<line x1="255" y1="224" x2="${handX.toFixed(1)}" y2="${handY.toFixed(1)}" stroke="#E05A47" stroke-width="2"/>`;
+
+        humanHtml = `
+          ${drawWomanLimb(hipX, hipY, kneeX, kneeY, 14, '#1B4332')}
+          ${drawWomanLimb(kneeX, kneeY, ankleX, ankleY, 11, '#1B4332')}
+          <line x1="${hipX.toFixed(1)}" y1="${hipY.toFixed(1)}" x2="${shoulderX.toFixed(1)}" y2="${shoulderY.toFixed(1)}" stroke="#E05A47" stroke-width="20" stroke-linecap="round"/>
+          <circle cx="${headX.toFixed(1)}" cy="${headY.toFixed(1)}" r="15" fill="#F1C2A6" stroke="#1B4332" stroke-width="1.6"/>
+          <circle cx="${(headX - 12).toFixed(1)}" cy="${(headY - 5).toFixed(1)}" r="7.5" fill="#1B4332"/>
+          ${drawWomanLimb(shoulderX, shoulderY, handX, handY, 9.5, '#F1C2A6')}
+          <circle cx="${handX.toFixed(1)}" cy="${handY.toFixed(1)}" r="5" fill="#E05A47"/>
+        `;
+      } else if (mode === 'kneestretch') {
+        carriageDx = 95 - p * 54;
+        const footX = 330 + carriageDx;
+        const footY = 205;
+        const kneeX = 425 + carriageDx;
+        const kneeY = 216;
+        const handX = 803;
+        const handY = 180;
+
+        const hipX = kneeX - 18 - p * 26;
+        const hipY = kneeY - BONES.thigh + 22;
+        const shoulderX = hipX + BONES.torso * 0.96;
+        const shoulderY = hipY - BONES.torso * 0.16;
+        const headX = shoulderX + 24;
+        const headY = shoulderY - 8;
+        const armIK = solveTwoBoneIK(shoulderX, shoulderY, handX, handY, BONES.upperArm, BONES.forearm, 1);
+        kneeDeg = 88;
+
+        humanHtml = `
+          ${drawWomanLimb(footX, footY, kneeX, kneeY, 12, '#1B4332')}
+          ${drawWomanLimb(kneeX, kneeY, hipX, hipY, 15, '#1B4332')}
+          <line x1="${hipX.toFixed(1)}" y1="${hipY.toFixed(1)}" x2="${shoulderX.toFixed(1)}" y2="${shoulderY.toFixed(1)}" stroke="#E05A47" stroke-width="20" stroke-linecap="round"/>
+          <circle cx="${headX.toFixed(1)}" cy="${headY.toFixed(1)}" r="15" fill="#F1C2A6" stroke="#1B4332" stroke-width="1.6"/>
+          <circle cx="${(headX - 11).toFixed(1)}" cy="${(headY - 9).toFixed(1)}" r="7.5" fill="#1B4332"/>
+          ${drawWomanLimb(shoulderX, shoulderY, armIK.jx, armIK.jy, 10, '#F1C2A6')}
+          ${drawWomanLimb(armIK.jx, armIK.jy, handX, handY, 9, '#F1C2A6')}
+        `;
+      } else if (mode === 'mermaid') {
+        carriageDx = 105 - p * 48;
+        const hipX = 435 + carriageDx;
+        const hipY = 213;
+        const sideBend = (-85 + p * 34) * (Math.PI / 180);
+        const shoulderX = hipX + BONES.torso * Math.cos(sideBend);
+        const shoulderY = hipY + BONES.torso * Math.sin(sideBend);
+        const headX = shoulderX + 22 * Math.cos(sideBend);
+        const headY = shoulderY + 22 * Math.sin(sideBend);
+        const rightHandX = 803;
+        const rightHandY = 182;
+        const leftHandX = shoulderX + 64;
+        const leftHandY = shoulderY - 58;
+        kneeDeg = 75;
+
+        humanHtml = `
+          <path d="M ${(hipX - 42).toFixed(1)} 215 Q ${hipX.toFixed(1)} 206 ${(hipX + 36).toFixed(1)} 216" fill="none" stroke="#1B4332" stroke-width="14" stroke-linecap="round"/>
+          <path d="M ${hipX.toFixed(1)} ${hipY} Q ${((hipX + shoulderX) / 2 + 12).toFixed(1)} ${((hipY + shoulderY) / 2).toFixed(1)} ${shoulderX.toFixed(1)} ${shoulderY.toFixed(1)}" fill="none" stroke="#E05A47" stroke-width="20" stroke-linecap="round"/>
+          <circle cx="${headX.toFixed(1)}" cy="${headY.toFixed(1)}" r="15" fill="#F1C2A6" stroke="#1B4332" stroke-width="1.6"/>
+          <circle cx="${headX.toFixed(1)}" cy="${(headY - 14).toFixed(1)}" r="7.5" fill="#1B4332"/>
+          ${drawWomanLimb(shoulderX, shoulderY, rightHandX, rightHandY, 9.5, '#F1C2A6')}
+          <path d="M ${shoulderX.toFixed(1)} ${shoulderY.toFixed(1)} Q ${(shoulderX + 18).toFixed(1)} ${(shoulderY - 56).toFixed(1)} ${leftHandX.toFixed(1)} ${leftHandY.toFixed(1)}" fill="none" stroke="#F1C2A6" stroke-width="9" stroke-linecap="round"/>
+        `;
+      } else if (mode === 'pushthrough') {
+        carriageDx = 65;
+        const hipX = 460 + carriageDx;
+        const hipY = 212;
+        const footX = 285 + carriageDx;
+        const footY = 212;
+        const legIK = solveTwoBoneIK(hipX, hipY, footX, footY, BONES.thigh, BONES.shin, -1);
+        kneeDeg = legIK.deg;
+
+        const barAngle = (155 - p * 45) * (Math.PI / 180);
+        const pivotX = 242;
+        const pivotY = 65;
+        const barX = pivotX + 128 * Math.cos(barAngle);
+        const barY = pivotY + 128 * Math.sin(barAngle);
+
+        const torsoTilt = (-96 - p * 28) * (Math.PI / 180);
+        const shoulderX = hipX + BONES.torso * Math.cos(torsoTilt);
+        const shoulderY = hipY + BONES.torso * Math.sin(torsoTilt);
+        const headX = shoulderX + 20 * Math.cos(torsoTilt - 0.15);
+        const headY = shoulderY + 20 * Math.sin(torsoTilt - 0.15);
+
+        const armIK = solveTwoBoneIK(shoulderX, shoulderY, barX, barY, BONES.upperArm, BONES.forearm, 1);
+
+        towerHtml = `
+          <line x1="${pivotX}" y1="${pivotY}" x2="${barX.toFixed(1)}" y2="${barY.toFixed(1)}" stroke="#4B5563" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="${barX.toFixed(1)}" cy="${barY.toFixed(1)}" r="7" fill="#E05A47"/>
+        `;
+
+        humanHtml = `
+          ${drawWomanLimb(hipX, hipY, legIK.jx, legIK.jy, 15, '#1B4332')}
+          ${drawWomanLimb(legIK.jx, legIK.jy, footX, footY, 12, '#1B4332')}
+          <line x1="${hipX.toFixed(1)}" y1="${hipY}" x2="${shoulderX.toFixed(1)}" y2="${shoulderY.toFixed(1)}" stroke="#E05A47" stroke-width="20" stroke-linecap="round"/>
+          <circle cx="${headX.toFixed(1)}" cy="${headY.toFixed(1)}" r="15" fill="#F1C2A6" stroke="#1B4332" stroke-width="1.6"/>
+          <circle cx="${(headX + 12).toFixed(1)}" cy="${(headY - 6).toFixed(1)}" r="7.5" fill="#1B4332"/>
+          ${drawWomanLimb(shoulderX, shoulderY, armIK.jx, armIK.jy, 10, '#F1C2A6')}
+          ${drawWomanLimb(armIK.jx, armIK.jy, barX, barY, 9, '#F1C2A6')}
+        `;
+      } else if (mode === 'legsprings') {
+        carriageDx = 75;
+        const headX = 562;
+        const headY = 202;
+        const shoulderX = 510;
+        const shoulderY = 212;
+        const hipX = 365;
+        const hipY = 214;
+
+        const legLiftAngle = (-145 + p * 48) * (Math.PI / 180);
+        const kneeX = hipX + BONES.thigh * Math.cos(legLiftAngle);
+        const kneeY = hipY + BONES.thigh * Math.sin(legLiftAngle);
+        const footX = kneeX + BONES.shin * Math.cos(legLiftAngle);
+        const footY = kneeY + BONES.shin * Math.sin(legLiftAngle);
+        kneeDeg = 178;
+
+        const legSpringPath = buildSpringZigzag(141, 65, footX, footY, 16, 3.2);
+        towerHtml = `
+          <path d="${legSpringPath}" fill="none" stroke="#E05A47" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="${footX.toFixed(1)}" cy="${footY.toFixed(1)}" r="6" fill="#E05A47"/>
+        `;
+
+        humanHtml = `
+          ${drawWomanLimb(hipX, hipY, kneeX, kneeY, 15, '#1B4332')}
+          ${drawWomanLimb(kneeX, kneeY, footX, footY, 12, '#1B4332')}
+          <line x1="${hipX}" y1="${hipY}" x2="${shoulderX}" y2="${shoulderY}" stroke="#E05A47" stroke-width="20" stroke-linecap="round"/>
+          <line x1="${shoulderX}" y1="${shoulderY + 3}" x2="${hipX + 12}" y2="${hipY + 4}" stroke="#F1C2A6" stroke-width="9.5" stroke-linecap="round"/>
+          <circle cx="${headX}" cy="${headY}" r="15" fill="#F1C2A6" stroke="#1B4332" stroke-width="1.6"/>
+          <circle cx="${headX + 13}" cy="${headY - 4}" r="7.5" fill="#1B4332"/>
+        `;
+      }
+
+      carriageGroup.setAttribute('transform', `translate(${carriageDx.toFixed(1)}, 0)`);
+      humanLayer.innerHTML = humanHtml;
+      strapsLayer.innerHTML = strapsHtml;
+      if (towerRigging) towerRigging.innerHTML = towerHtml;
+
+      renderReformerSprings(515 + carriageDx);
+
+      const springLabel = reformerState.resistance === 'light'
+        ? '1 Hafif'
+        : reformerState.resistance === 'medium'
+          ? '2 Orta'
+          : '3 Güçlü';
+
+      if (telemetryText) {
+        telemetryText.textContent = `Mod: ${meta.label} • Diz: ${kneeDeg}° • Yay: ${springLabel}`;
+      }
+      if (breathCueEl) {
+        breathCueEl.textContent = reformerState.phase < 0.5 ? meta.cueOut : meta.cueIn;
+      }
+      if (benefitBadgeEl) {
+        benefitBadgeEl.textContent = meta.benefit;
+      }
+    }
+
+    function animateReformer(timestamp) {
+      if (!reformerState.playing) return;
+      if (!reformerState.inViewport) {
+        reformerState.lastTimestamp = null;
+        requestAnimationFrame(animateReformer);
+        return;
+      }
+
+      if (reformerState.lastTimestamp === null) {
+        reformerState.lastTimestamp = timestamp;
+      }
+
+      const dt = Math.min(0.05, (timestamp - reformerState.lastTimestamp) / 1000);
+      reformerState.lastTimestamp = timestamp;
+
+      const speed = reformerState.tempo === 'slow' ? 0.21 : 0.36;
+      const prevPhase = reformerState.phase;
+      reformerState.phase = (reformerState.phase + dt * speed) % 1;
+
+      // Yay Drop modunda her tam tekrarda yay sertliğini kademeli düşür
+      if (prevPhase > reformerState.phase && reformerState.mode === 'yaydrop' && !reformerState.manualSpringOverride) {
+        reformerState.cycleCount = (reformerState.cycleCount + 1) % 3;
+        const levels = ['heavy', 'medium', 'light'];
+        reformerState.resistance = levels[reformerState.cycleCount];
+        updateSpringButtonsUI(reformerState.resistance);
+      }
+
+      renderReformerFrame(naturalPilatesEase(reformerState.phase));
+      requestAnimationFrame(animateReformer);
+    }
+
+    // ---------------------------------------------------------
+    // 2. KADIN & ÇOCUK SPOR REHBERİ VERİLERİ + MİNİ ANİMASYONLAR
+    // ---------------------------------------------------------
+    const SPORT_BRANCHES = {
+      pilates: {
+        badge: 'TCF Sertifikalı Reformer & Mat Pilates',
+        title: 'Mat & Reformer Pilates: Derin Merkez Gücü ve Zarif Omurga',
+        desc: '1996’dan beri edindiğimiz anatomik tecrübe ve TCF Pilates sertifikamızla; yüzeysel kasları şişirmeden omurgayı çevreleyen derin kasları (transversus abdominis, multifidus ve pelvik taban) güçlendiriyoruz.',
+        points: [
+          'Çengelköy’deki yerimizde Reformer & Tower ekipmanlarıyla 1:1 özel seanslar',
+          'Bel-boyun ağrılarında omurga diskleri üzerindeki baskıyı azaltan yay desteği',
+          'Diyafram nefesi eşliğinde sıkılaşma, esneklik ve zarif duruş kazanımı'
+        ],
+        tip: 'Haftada 2 düzenli Reformer Pilates seansı, 4 hafta içinde duruş farkındalığı ve bel-karın sıkılaşmasında gözle görülür değişim sağlar.',
+        animLabel: 'Diyafram Nefesi & Hundred Core Akışı',
+        animSvg: `
+          <svg viewBox="0 0 260 150" class="w-full h-36 sm:h-40 block" role="img" aria-label="Mat ve Reformer Pilates mini hareket animasyonu">
+            <!-- Mat Zemini -->
+            <rect x="24" y="124" width="212" height="8" rx="4" fill="#1B4332" opacity="0.2"/>
+            <rect x="34" y="120" width="192" height="6" rx="3" fill="#2D6A4F"/>
+            <!-- Diyafram Nefes Halkası -->
+            <circle cx="115" cy="96" r="24" fill="#E05A47" fill-opacity="0.14" stroke="#E05A47" stroke-width="1.5" stroke-dasharray="3 3"
+                    class="svg-anim-box" style="animation: breathRingPulse 2.8s ease-in-out infinite;"/>
+            <!-- Gövde & Baş (C-Curve) -->
+            <path d="M 118 114 Q 90 112 74 92" fill="none" stroke="#E05A47" stroke-width="12" stroke-linecap="round"/>
+            <circle cx="66" cy="80" r="10" fill="#F1C2A6" stroke="#1B4332" stroke-width="1.5"/>
+            <circle cx="57" cy="74" r="5.5" fill="#1B4332"/>
+            <!-- Uzanan Bacaklar (45 derece) -->
+            <g class="svg-anim-hip" style="animation: pilatesLegLift 2.8s ease-in-out infinite;">
+              <path d="M 118 114 L 164 88 L 204 72" fill="none" stroke="#1B4332" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M 204 72 L 214 68" fill="none" stroke="#E05A47" stroke-width="6" stroke-linecap="round"/>
+            </g>
+            <!-- Hundred Kol Salınımı -->
+            <g class="svg-anim-box" style="animation: pilatesArmPump 0.9s ease-in-out infinite;">
+              <line x1="82" y1="96" x2="152" y2="96" stroke="#F1C2A6" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="155" cy="96" r="4" fill="#E05A47"/>
+            </g>
+            <text x="130" y="22" text-anchor="middle" font-size="10" font-weight="700" fill="#1B4332">Core Merkezleme &amp; Akıcı Nefes</text>
+          </svg>
+        `
+      },
+      cimnastik: {
+        badge: 'TCF Temel Cimnastik Uzmanlığı',
+        title: 'Temel Cimnastik: Tüm Spor Branşlarının Alfabesi',
+        desc: 'Türkiye Cimnastik Federasyonu (TCF) onaylı temel cimnastik programımız; çocukların kendi vücut ağırlıklarını tanımalarını, korkusuzca denge kurmalarını ve esnekliklerini güvenli sınırlar içinde geliştirmelerini sağlar.',
+        points: [
+          'Planör, köprü, mum duruşu, öne-geriye yuvarlanma ve denge tahtası çalışmaları',
+          'Eklem sağlığını koruyan yaşa uygun ısınma ve eğlenceli istasyon parkurları',
+          'Özgüven, odaklanma süresi ve beden hakimiyetinde kalıcı gelişim'
+        ],
+        tip: '4–10 yaş aralığında temel cimnastik eğitimi alan çocuklar, ileride seçecekleri yüzme, tenis, voleybol veya basketbol gibi branşlara 1-0 önde başlar.',
+        animLabel: 'Temel Cimnastik Planör & Denge Duruşu',
+        animSvg: `
+          <svg viewBox="0 0 260 150" class="w-full h-36 sm:h-40 block" role="img" aria-label="Temel Cimnastik planör denge mini animasyonu">
+            <!-- Denge Minderi / Çizgisi -->
+            <rect x="30" y="124" width="200" height="8" rx="4" fill="#1B4332" opacity="0.22"/>
+            <!-- Yıldız Parıltıları -->
+            <circle cx="64" cy="44" r="3.5" fill="#E05A47" class="svg-anim-box" style="animation: sparklePop 2s ease-in-out infinite;"/>
+            <circle cx="198" cy="40" r="4" fill="#2D6A4F" class="svg-anim-box" style="animation: sparklePop 2s ease-in-out 0.7s infinite;"/>
+            <circle cx="182" cy="84" r="3" fill="#E05A47" class="svg-anim-box" style="animation: sparklePop 2s ease-in-out 1.2s infinite;"/>
+            <!-- Destek Ayağı -->
+            <line x1="130" y1="82" x2="130" y2="123" stroke="#1B4332" stroke-width="9" stroke-linecap="round"/>
+            <line x1="126" y1="123" x2="138" y2="123" stroke="#E05A47" stroke-width="6" stroke-linecap="round"/>
+            <!-- Planör Gövde & Arka Bacak Dengesi -->
+            <g class="svg-anim-box" style="animation: gymPlanorTilt 3s ease-in-out infinite;">
+              <line x1="76" y1="70" x2="178" y2="84" stroke="#E05A47" stroke-width="10" stroke-linecap="round"/>
+              <line x1="130" y1="80" x2="72" y2="66" stroke="#2D6A4F" stroke-width="8" stroke-linecap="round"/>
+              <!-- Açılan Kollar -->
+              <line x1="158" y1="81" x2="144" y2="48" stroke="#F1C2A6" stroke-width="6.5" stroke-linecap="round"/>
+              <line x1="164" y1="82" x2="196" y2="68" stroke="#F1C2A6" stroke-width="6.5" stroke-linecap="round"/>
+              <!-- Baş -->
+              <circle cx="186" cy="74" r="9" fill="#F1C2A6" stroke="#1B4332" stroke-width="1.4"/>
+              <circle cx="192" cy="67" r="4.5" fill="#E05A47"/>
+            </g>
+            <text x="130" y="22" text-anchor="middle" font-size="10" font-weight="700" fill="#1B4332">Esneklik, Denge &amp; Beden Hakimiyeti</text>
+          </svg>
+        `
+      },
+      cocuk: {
+        badge: 'Pedagojik Hareket & Motor Gelişim',
+        title: 'Çocuk Koordinasyon, Hız ve Çeviklik Antrenmanları',
+        desc: 'Marmara BESYO Beden Eğitimi Öğretmenliği formasyonumuzla çocuklara sporu sevdiriyor; ekran bağımlılığı ve hareketsizliğe karşı dinamik oyun tabanlı antrenmanlar uyguluyoruz.',
+        points: [
+          'El-göz ve ayak-göz koordinasyonu, ritim ve reaksiyon hızı geliştirme',
+          'Okul çantası ve masa başı duruş bozukluklarını önleyen sırt çalışmaları',
+          'Çengelköy yerimizde veya sitenizin bahçe/salon alanında birebir ya da kardeş seansları'
+        ],
+        tip: 'Çocuklarda antrenman süresi yaş grubuna göre 40–50 dakika arasında, yüksek motivasyon ve oyun kurgusuyla planlanır.',
+        animLabel: 'Koordinasyon Hunileri & Ritim Sıçraması',
+        animSvg: `
+          <svg viewBox="0 0 260 150" class="w-full h-36 sm:h-40 block" role="img" aria-label="Çocuk Koordinasyon ve çeviklik mini animasyonu">
+            <!-- Zemin -->
+            <line x1="25" y1="126" x2="235" y2="126" stroke="#1B4332" stroke-opacity="0.25" stroke-width="3" stroke-linecap="round"/>
+            <!-- Çeviklik Hunileri -->
+            <polygon points="75,126 83,108 91,126" fill="#E05A47"/>
+            <polygon points="122,126 130,108 138,126" fill="#1B4332"/>
+            <polygon points="169,126 177,108 185,126" fill="#E05A47"/>
+            <!-- Zıplayan Koordinasyon Topu -->
+            <circle cx="208" cy="114" r="9" fill="#E05A47" stroke="#1B4332" stroke-width="1.5"
+                    class="svg-anim-box" style="animation: ballBounceLoop 1.4s ease-in-out infinite;"/>
+            <!-- Hareketli Çocuk Figürü -->
+            <g class="svg-anim-box" style="animation: kidsAgilityHop 2.2s ease-in-out infinite;">
+              <line x1="94" y1="84" x2="84" y2="108" stroke="#1B4332" stroke-width="7.5" stroke-linecap="round"/>
+              <line x1="98" y1="84" x2="112" y2="104" stroke="#2D6A4F" stroke-width="7.5" stroke-linecap="round"/>
+              <line x1="96" y1="58" x2="96" y2="85" stroke="#E05A47" stroke-width="11" stroke-linecap="round"/>
+              <line x1="96" y1="64" x2="76" y2="52" stroke="#F1C2A6" stroke-width="6" stroke-linecap="round"/>
+              <line x1="96" y1="64" x2="116" y2="50" stroke="#F1C2A6" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="96" cy="44" r="9" fill="#F1C2A6" stroke="#1B4332" stroke-width="1.4"/>
+            </g>
+            <text x="130" y="22" text-anchor="middle" font-size="10" font-weight="700" fill="#1B4332">El-Göz Koordinasyonu &amp; Çeviklik</text>
+          </svg>
+        `
+      },
+      kadin: {
+        badge: 'Kadın Fizyolojisine Özel Planlama',
+        title: 'Kadınlara Özel Fonksiyonel Kuvvet & Metabolik Canlılık',
+        desc: 'Kadın bedeninin hormonal döngüsüne, kemik yoğunluğu ihtiyacına ve eklem yapısına uygun olarak tasarlanmış; dambıl, direnç bandı, TRX ve Reformer yaylarını birleştiren program.',
+        points: [
+          '40+ yaş kadınlarda kemik yoğunluğunu destekleyen güvenli direnç yüklemesi',
+          'Bölgesel sıkılaşma, selülit dolaşımını hızlandırma ve yağ yakımı',
+          'Diz ve bel eklemlerini yormayan kontrollü fonksiyonel hareket zincirleri'
+        ],
+        tip: 'Ağırlık ve yay direnci çalışmaları kadınlarda kalınlaşma değil, aksine daha sıkı, ince ve enerjik bir siluet oluşturur.',
+        animLabel: 'Fonksiyonel Squat & Omuz Direnç Akışı',
+        animSvg: `
+          <svg viewBox="0 0 260 150" class="w-full h-36 sm:h-40 block" role="img" aria-label="Kadın fonksiyonel kuvvet mini animasyonu">
+            <line x1="40" y1="128" x2="220" y2="128" stroke="#1B4332" stroke-opacity="0.22" stroke-width="3" stroke-linecap="round"/>
+            <!-- Stabilite Halkası -->
+            <ellipse cx="130" cy="128" rx="34" ry="6" fill="#E05A47" fill-opacity="0.18"/>
+            <!-- Bacaklar -->
+            <line x1="118" y1="92" x2="112" y2="126" stroke="#1B4332" stroke-width="9" stroke-linecap="round"/>
+            <line x1="142" y1="92" x2="148" y2="126" stroke="#1B4332" stroke-width="9" stroke-linecap="round"/>
+            <!-- Üst Gövde & Direnç Çubuğu -->
+            <g class="svg-anim-box" style="animation: squatBodyMove 2.6s ease-in-out infinite;">
+              <line x1="130" y1="56" x2="130" y2="92" stroke="#E05A47" stroke-width="15" stroke-linecap="round"/>
+              <circle cx="130" cy="40" r="10" fill="#F1C2A6" stroke="#1B4332" stroke-width="1.4"/>
+              <circle cx="130" cy="31" r="5" fill="#1B4332"/>
+              <g class="svg-anim-box" style="animation: overheadPressArms 2.6s ease-in-out infinite;">
+                <line x1="122" y1="62" x2="104" y2="44" stroke="#F1C2A6" stroke-width="6.5" stroke-linecap="round"/>
+                <line x1="138" y1="62" x2="156" y2="44" stroke="#F1C2A6" stroke-width="6.5" stroke-linecap="round"/>
+                <line x1="94" y1="43" x2="166" y2="43" stroke="#1B4332" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="94" cy="43" r="4.5" fill="#E05A47"/>
+                <circle cx="166" cy="43" r="4.5" fill="#E05A47"/>
+              </g>
+            </g>
+            <text x="130" y="18" text-anchor="middle" font-size="10" font-weight="700" fill="#1B4332">Eklem Dostu Kuvvet &amp; Sıkılaşma</text>
+          </svg>
+        `
+      },
+      postur: {
+        badge: 'Koruyucu Egzersiz & Omurga Sağlığı',
+        title: 'Omurga Sağlığı, Skolyoz Farkındalığı & Postür Terapisi',
+        desc: 'Masa başı çalışma, uzun süreli araç kullanımı veya büyüme çağındaki duruş eğriliklerine karşı kas dengesizliklerini analiz edip kişiye özel düzeltici egzersizler uyguluyoruz.',
+        points: [
+          'İlk derste detaylı ön-yan-arka postür ve eklem hareket açıklığı analizi',
+          'Kısalan göğüs ve kalça kaslarını esnetme, zayıflayan sırt kaslarını güçlendirme',
+          'Doktor onayı sonrası bel-boyun fıtığı ve skolyoz destekleyici egzersiz protokolü'
+        ],
+        tip: 'Doğru hizalanmış bir omurga hem kronik sırt ağrılarını azaltır hem de nefes kapasitenizi %20’ye kadar artırır.',
+        animLabel: 'Omurga Hizalanma & Postür Düzeltme Simülasyonu',
+        animSvg: `
+          <svg viewBox="0 0 260 150" class="w-full h-36 sm:h-40 block" role="img" aria-label="Omurga hizalanma ve postür terapisi mini animasyonu">
+            <!-- İdeal Dikey Referans Çizgisi (Plumb Line) -->
+            <line x1="130" y1="26" x2="130" y2="132" stroke="#2D6A4F" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="178" y="42" font-size="9" font-weight="700" fill="#2D6A4F">İdeal Eksen</text>
+            <!-- Kalça Sabit Noktası -->
+            <circle cx="130" cy="116" r="6" fill="#1B4332"/>
+            <!-- Kamburluktan Dik Duruşa Geçen Omurga -->
+            <g class="svg-anim-base" style="animation: postureAlignCycle 4s ease-in-out infinite;">
+              <path d="M 130 116 Q 126 84 130 52" fill="none" stroke="#E05A47" stroke-width="10" stroke-linecap="round"/>
+              <!-- Omur Noktaları -->
+              <circle cx="129" cy="100" r="3" fill="#FAF8F5"/>
+              <circle cx="128" cy="84" r="3" fill="#FAF8F5"/>
+              <circle cx="129" cy="68" r="3" fill="#FAF8F5"/>
+              <!-- Baş -->
+              <circle cx="130" cy="38" r="10" fill="#F1C2A6" stroke="#1B4332" stroke-width="1.5"/>
+            </g>
+            <text x="130" y="18" text-anchor="middle" font-size="10" font-weight="700" fill="#1B4332">Nötr Omurga &amp; Dik Duruş Dengesi</text>
+          </svg>
+        `
+      },
+      annecocuk: {
+        badge: 'Aile Boyu Sağlıklı Yaşam Alışkanlığı',
+        title: 'Anne & Çocuk Birlikte Hareket Akışı',
+        desc: 'Yoğun tempoda kendine vakit ayırmak isteyen anneler için çocuğunuzla aynı saat diliminde veya arka arkaya planlanan özel seans modeli.',
+        points: [
+          'Anneye Reformer Pilates / Fonksiyonel Kuvvet, çocuğa Temel Cimnastik istasyonu',
+          'Çocuğunuzun ebeveynini spor yaparken görerek sağlıklı alışkanlık kazanması',
+          'Çengelköy yerimizde veya evinizde esnek randevu planlaması'
+        ],
+        tip: 'Çocuklar duyduklarını değil gördüklerini taklit eder; annesiyle birlikte hareket eden çocuklarda spor kalıcı bir yaşam kültürüne dönüşür.',
+        animLabel: 'Anne & Çocuk Uyumlu Hareket Enerjisi',
+        animSvg: `
+          <svg viewBox="0 0 260 150" class="w-full h-36 sm:h-40 block" role="img" aria-label="Anne ve çocuk birlikte spor mini animasyonu">
+            <line x1="28" y1="128" x2="232" y2="128" stroke="#1B4332" stroke-opacity="0.22" stroke-width="3" stroke-linecap="round"/>
+            <!-- Ortadaki Bağ & Enerji Kalbi -->
+            <g class="svg-anim-box" style="animation: heartBeatWave 1.8s ease-in-out infinite;">
+              <circle cx="130" cy="52" r="13" fill="#FDF0EE" stroke="#E05A47" stroke-width="1.5"/>
+              <path d="M 130 57 L 125 52 A 3.2 3.2 0 0 1 130 48 A 3.2 3.2 0 0 1 135 52 Z" fill="#E05A47"/>
+            </g>
+            <!-- Anne Figürü (Sol) -->
+            <g class="svg-anim-base" style="animation: momSideArc 2.8s ease-in-out infinite;">
+              <line x1="82" y1="90" x2="75" y2="126" stroke="#1B4332" stroke-width="8.5" stroke-linecap="round"/>
+              <line x1="94" y1="90" x2="101" y2="126" stroke="#1B4332" stroke-width="8.5" stroke-linecap="round"/>
+              <line x1="88" y1="56" x2="88" y2="90" stroke="#E05A47" stroke-width="13" stroke-linecap="round"/>
+              <path d="M 88 58 Q 106 38 118 45" fill="none" stroke="#F1C2A6" stroke-width="6.5" stroke-linecap="round"/>
+              <circle cx="88" cy="40" r="9.5" fill="#F1C2A6" stroke="#1B4332" stroke-width="1.4"/>
+              <circle cx="83" cy="32" r="5" fill="#1B4332"/>
+            </g>
+            <!-- Çocuk Figürü (Sağ) -->
+            <g class="svg-anim-base" style="animation: kidStarBounce 2.2s ease-in-out infinite;">
+              <line x1="168" y1="98" x2="161" y2="126" stroke="#2D6A4F" stroke-width="7.5" stroke-linecap="round"/>
+              <line x1="178" y1="98" x2="185" y2="126" stroke="#2D6A4F" stroke-width="7.5" stroke-linecap="round"/>
+              <line x1="173" y1="72" x2="173" y2="98" stroke="#1B4332" stroke-width="11" stroke-linecap="round"/>
+              <line x1="173" y1="77" x2="152" y2="60" stroke="#F1C2A6" stroke-width="6" stroke-linecap="round"/>
+              <line x1="173" y1="77" x2="194" y2="60" stroke="#F1C2A6" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="173" cy="58" r="8.5" fill="#F1C2A6" stroke="#1B4332" stroke-width="1.4"/>
+            </g>
+            <text x="130" y="18" text-anchor="middle" font-size="10" font-weight="700" fill="#1B4332">Anne &amp; Çocuk Ortak Hareket Akışı</text>
+          </svg>
+        `
+      }
+    };
+
+    function scrollBranchStrip(delta) {
+      const strip = document.getElementById('sport-branch-tabs');
+      if (strip) {
+        strip.scrollBy({ left: delta, behavior: 'smooth' });
+      }
+    }
+
+    function selectSportBranch(key) {
+      const data = SPORT_BRANCHES[key];
+      if (!data) return;
+
+      document.querySelectorAll('.branch-tab').forEach(btn => {
+        const active = btn.dataset.branch === key;
+        const dot = btn.querySelector('.branch-dot');
+        const sub = btn.querySelector('.branch-sub');
+        const imgBox = btn.querySelector('div:first-child');
+
+        btn.className = active
+          ? 'branch-tab snap-start shrink-0 w-44 sm:w-48 p-3 rounded-2xl bg-forest text-white border-2 border-coral shadow-md transition-all duration-200 cursor-pointer flex flex-col text-left'
+          : 'branch-tab snap-start shrink-0 w-44 sm:w-48 p-3 rounded-2xl bg-white text-forest border border-forest/15 hover:border-coral shadow-xs transition-all duration-200 cursor-pointer flex flex-col text-left';
+
+        if (dot) {
+          dot.className = active
+            ? 'branch-dot w-2 h-2 rounded-full bg-coral animate-ping shrink-0'
+            : 'branch-dot w-2 h-2 rounded-full bg-forest/25 shrink-0';
+        }
+        if (sub) {
+          sub.className = active
+            ? 'branch-sub text-[11px] text-white/80 mt-1'
+            : 'branch-sub text-[11px] text-gray-500 mt-1';
+        }
+        if (imgBox) {
+          imgBox.className = active
+            ? 'w-full h-20 rounded-xl bg-white/95 border border-forest/10 p-1.5 mb-2.5 flex items-center justify-center overflow-hidden'
+            : 'w-full h-20 rounded-xl bg-sand border border-forest/10 p-1.5 mb-2.5 flex items-center justify-center overflow-hidden';
+        }
+        if (active) {
+          btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+      });
+
+      const card = document.getElementById('branch-detail-card');
+      if (card) {
+        card.classList.remove('branch-reveal');
+        void card.offsetWidth;
+        card.classList.add('branch-reveal');
+        card.innerHTML = `
+          <div class="grid lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-7">
+              <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-coral bg-coral-soft px-3 py-1 rounded-full">
+                ${data.badge}
+              </span>
+              <h3 class="font-display text-xl sm:text-2xl font-extrabold text-forest mt-3">${data.title}</h3>
+              <p class="text-sm sm:text-base text-gray-600 mt-2.5 leading-relaxed">${data.desc}</p>
+              <ul class="mt-4 space-y-2">
+                ${data.points.map(pt => `
+                  <li class="flex items-start gap-2 text-xs sm:text-sm font-medium text-gray-700">
+                    <span class="w-5 h-5 rounded-full bg-forest/10 text-forest flex items-center justify-center shrink-0 mt-0.5 font-bold">✓</span>
+                    <span>${pt}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <div class="lg:col-span-5 space-y-3">
+              <!-- Canlı Mini Hareket Animasyonu Kutusu -->
+              <div class="bg-sand rounded-2xl p-3.5 border border-forest/15 overflow-hidden">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-coral">
+                    <span class="w-2 h-2 rounded-full bg-coral animate-pulse"></span>
+                    Canlı Hareket Önizlemesi
+                  </span>
+                  <span class="text-[10px] font-semibold text-gray-500">${data.animLabel}</span>
+                </div>
+                <div class="bg-white rounded-xl border border-forest/10 p-1">
+                  ${data.animSvg}
+                </div>
+              </div>
+
+              <!-- Hatice Hoca'nın Uzman Notu -->
+              <div class="bg-sand rounded-2xl p-4 border border-forest/15">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-forest">Hatice Hoca’nın Uzman Notu</p>
+                <p class="text-xs text-gray-700 mt-1.5 leading-relaxed">${data.tip}</p>
+                <a href="#on-gorusme" class="mt-3 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-coral hover:bg-coral-hover text-white text-xs font-bold transition">
+                  <span>Bu Branş İçin Bilgi Al</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 3. PROGRAM BULUCU SİHİRBAZI & FORM İŞLEMLERİ
+    // ---------------------------------------------------------
+    function updateWizardResult() {
+      const goal = document.getElementById('wiz-goal')?.value || '';
+      const loc = document.getElementById('wiz-location')?.value || '';
+      const freq = document.getElementById('wiz-freq')?.value || '';
+      const out = document.getElementById('wiz-summary');
+      if (out) out.textContent = `${goal} • ${loc} • ${freq}`;
+    }
+
+    function sendWizardToWhatsApp() {
+      const summary = document.getElementById('wiz-summary')?.textContent || '';
+      const leadNote = document.getElementById('lead-note');
+      if (leadNote) leadNote.value = `Program Bulucu Seçimim: ${summary}`;
+      document.getElementById('on-gorusme')?.scrollIntoView({ behavior: 'smooth' });
+      showToast('Seçtiğiniz program ön görüşme formuna aktarıldı.');
+    }
+
+    function handleConsultationSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('lead-name')?.value.trim() || '';
+      const program = document.getElementById('lead-program')?.value || '';
+      const place = document.getElementById('lead-place')?.value || '';
+      showToast(`Teşekkürler ${name}! ${place} (${program}) ön görüşme talebiniz alındı. (@hatbonfit)`);
+      e.target.reset();
+    }
+
+    // ---------------------------------------------------------
+    // 4. DİJİTAL KARTVİZİT, vCard (.vcf) & YÜKSEK ÇÖZÜNÜRLÜKLÜ LOGO (.PNG & .SVG)
+    // ---------------------------------------------------------
+    function openVCardModal() {
+      const m = document.getElementById('vcard-modal');
+      if (m) {
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+    }
+
+    function closeVCardModal() {
+      const m = document.getElementById('vcard-modal');
+      if (m) {
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+    }
+
+    function copyContactInfo() {
+      const text = 'hatbonFİT | Hatice Batur Önal — Personal Trainer & Beden Eğitimi Öğretmeni (TCF Sertifikalı, 1996’dan Beri) | Web: https://hatbon.fit | E-posta: bilgi@hatbon.fit | Instagram & WhatsApp: @hatbonfit | Çengelköy & Üsküdar';
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('hatbonFİT iletişim bilgileri panoya kopyalandı.');
+    }
+
+    function downloadVCard() {
+      const vcf = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'N:Önal;Hatice Batur;;;',
+        'FN:Hatice Batur Önal - hatbonFİT',
+        'ORG:hatbonFİT',
+        'TITLE:Personal Trainer & Beden Eğitimi Öğretmeni (TCF Sertifikalı • 1996\'dan Beri)',
+        'EMAIL;TYPE=INTERNET:bilgi@hatbon.fit',
+        'URL:https://hatbon.fit',
+        'ADR;TYPE=WORK:;;Çengelköy;Üsküdar;İstanbul;;Türkiye',
+        'NOTE:Instagram & WhatsApp: @hatbonfit | Kadın ve Çocuk Pilates, Temel Cimnastik ve PT',
+        'END:VCARD'
+      ].join('\r\n');
+
+      const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'hatbonFIT_Hatice_Batur_Onal.vcf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('hatbonFİT dijital kartviziti (.vcf) indirildi.');
+    }
+
+    function getFullBrandSVGString() {
+      return `<?xml version="1.0" encoding="UTF-8"?>
+<svg width="2400" height="960" viewBox="0 0 800 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="forestBadgeGrad" x1="48" y1="56" x2="224" y2="232" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#234E48" />
+      <stop offset="55%" stop-color="#1B4332" />
+      <stop offset="100%" stop-color="#122E22" />
+    </linearGradient>
+  </defs>
+  <rect x="48" y="56" width="176" height="176" rx="44" fill="url(#forestBadgeGrad)" />
+  <rect x="49.25" y="57.25" width="173.5" height="173.5" rx="42.75" stroke="#FAF8F5" stroke-opacity="0.2" stroke-width="2.5" />
+  <g transform="translate(64, 72) scale(3)">
+    <path d="M36.5 14.5C33.4 10.5 28.6 8 23.2 8C14.3 8 7 15.3 7 24.2C7 33.1 14.3 40.4 23.2 40.4C29.8 40.4 35.4 36.4 37.9 30.7" stroke="#FAF8F5" stroke-opacity="0.28" stroke-width="2.2" stroke-linecap="round" />
+    <path d="M15.5 14.5V33.5" stroke="#FAF8F5" stroke-width="3" stroke-linecap="round" />
+    <path d="M15.5 24H25.5C29.4 24 32 21.8 32 18.8C32 15.9 29.4 14.5 25.5 14.5H21.5V33.5" stroke="#FAF8F5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M21.5 28.5H29.5" stroke="#E05A47" stroke-width="2.8" stroke-linecap="round" />
+    <circle cx="35.8" cy="24" r="3.2" fill="#E05A47" />
+  </g>
+  <text x="256" y="148" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-size="76" letter-spacing="-1.5">
+    <tspan fill="#1B4332" font-weight="700">hatbon</tspan><tspan fill="#E05A47" font-weight="800" letter-spacing="0.5">FİT</tspan>
+  </text>
+  <rect x="258" y="168" width="64" height="4.5" rx="2.25" fill="#E05A47" />
+  <rect x="330" y="168" width="180" height="4.5" rx="2.25" fill="#1B4332" fill-opacity="0.18" />
+  <text x="258" y="203" font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-weight="700" font-size="21" fill="#1B4332">
+    Hatice Batur Önal
+  </text>
+  <text x="258" y="230" font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-weight="500" font-size="16.5" fill="#4B5563">
+    Kadın &amp; Çocuk Personal Trainer • hatbon.fit
+  </text>
+</svg>`;
+    }
+
+    function downloadLogoSVG() {
+      const svgContent = getFullBrandSVGString();
+      const blob = new Blob([svgContent], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'hatbonFIT-logo.svg';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('hatbonFİT vektör logosu (.svg) indirildi.');
+    }
+
+    function renderSvgStringToPng(svgString, width, height, transparent, filename) {
+      const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(svgBlob);
+      const img = new Image();
+      img.onload = function () {
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (!transparent) {
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, width, height);
+        }
+        ctx.drawImage(img, 0, 0, width, height);
+        URL.revokeObjectURL(url);
+        canvas.toBlob(function (blob) {
+          const pngUrl = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = pngUrl;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(pngUrl), 2000);
+          showToast(`${filename} (Yüksek Kalite) indirildi!`);
+        }, 'image/png');
+      };
+      img.src = url;
+    }
+
+    function downloadMainPNG(transparent) {
+      const svgString = getFullBrandSVGString();
+      const name = transparent ? 'hatbonFIT-logo-transparent.png' : 'hatbonFIT-logo-beyaz.png';
+      renderSvgStringToPng(svgString, 2400, 960, transparent, name);
+    }
+
+    function downloadSquareIconPNG() {
+      const squareSvg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1080" height="1080" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="512" height="512" fill="#1B4332" />
+  <g transform="translate(86, 62) scale(7.2)">
+    <path d="M36.5 14.5C33.4 10.5 28.6 8 23.2 8C14.3 8 7 15.3 7 24.2C7 33.1 14.3 40.4 23.2 40.4C29.8 40.4 35.4 36.4 37.9 30.7" stroke="#FAF8F5" stroke-opacity="0.28" stroke-width="2.2" stroke-linecap="round" />
+    <path d="M15.5 14.5V33.5" stroke="#FAF8F5" stroke-width="3" stroke-linecap="round" />
+    <path d="M15.5 24H25.5C29.4 24 32 21.8 32 18.8C32 15.9 29.4 14.5 25.5 14.5H21.5V33.5" stroke="#FAF8F5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M21.5 28.5H29.5" stroke="#E05A47" stroke-width="2.8" stroke-linecap="round" />
+    <circle cx="35.8" cy="24" r="3.2" fill="#E05A47" />
+  </g>
+  <text x="256" y="438" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-size="68" letter-spacing="-1">
+    <tspan fill="#FAF8F5" font-weight="700">hatbon</tspan><tspan fill="#E05A47" font-weight="800">FİT</tspan>
+  </text>
+</svg>`;
+      renderSvgStringToPng(squareSvg, 1080, 1080, false, 'hatbonFIT-profil-icon-1080.png');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+      selectSportBranch('pilates');
+      updateSpringButtonsUI('medium');
+      renderReformerFrame(0.25);
+      requestAnimationFrame(animateReformer);
+
+      const svgEl = document.getElementById('reformer-svg');
+      if (svgEl && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            reformerState.inViewport = entry.isIntersecting;
+          });
+        }, { threshold: 0.05 });
+        observer.observe(svgEl);
+      }
+
+      const modal = document.getElementById('vcard-modal');
+      if (modal) {
+        modal.addEventListener('click', (ev) => {
+          if (ev.target === modal) closeVCardModal();
+        });
+      }
+      document.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Escape') closeVCardModal();
+      });
+    });
+  </script>
+</body>
+</html>
