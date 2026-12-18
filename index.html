@@ -1132,7 +1132,562 @@
         </form>
       </div>
     </section>
-  </main>
+  
+<!-- ===== hatbonFIT - 29 Kisa Aciklayici Video Bolumu ===== -->
+<style>
+  #videolar {
+    --hf-bg: #f8f7f4;
+    --hf-surface: #ffffff;
+    --hf-text: #1c1c1a;
+    --hf-muted: #5c5b57;
+    --hf-accent: #2f5d50;
+    --hf-accent-text: #ffffff;
+    --hf-border: rgba(28, 28, 26, 0.12);
+    --hf-radius: 16px;
+    background: var(--hf-bg);
+    color: var(--hf-text);
+    padding: clamp(3rem, 6vw, 5.5rem) 1.25rem;
+  }
+
+  .hf-vid-wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .hf-vid-header {
+    max-width: 680px;
+    margin-bottom: 1.75rem;
+  }
+
+  .hf-vid-eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--hf-accent);
+    margin: 0 0 0.5rem;
+  }
+
+  .hf-vid-title {
+    font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+    line-height: 1.15;
+    margin: 0 0 0.75rem;
+  }
+
+  .hf-vid-lead {
+    color: var(--hf-muted);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .hf-vid-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .hf-vid-filter {
+    appearance: none;
+    border: 1px solid var(--hf-border);
+    background: var(--hf-surface);
+    color: var(--hf-text);
+    border-radius: 999px;
+    padding: 0.55rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .hf-vid-filter:hover {
+    border-color: var(--hf-accent);
+  }
+
+  .hf-vid-filter.is-active {
+    background: var(--hf-accent);
+    color: var(--hf-accent-text);
+    border-color: var(--hf-accent);
+  }
+
+  .hf-vid-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 1rem;
+  }
+
+  .hf-vid-card {
+    appearance: none;
+    text-align: left;
+    background: var(--hf-surface);
+    border: 1px solid var(--hf-border);
+    border-radius: var(--hf-radius);
+    padding: 0;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .hf-vid-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+    border-color: var(--hf-accent);
+  }
+
+  .hf-vid-thumb {
+    position: relative;
+    aspect-ratio: 9 / 16;
+    background: #1a1a18;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .hf-vid-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .hf-vid-play {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.45), transparent 45%);
+  }
+
+  .hf-vid-play span {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    color: #111;
+    display: grid;
+    place-items: center;
+    font-size: 1.05rem;
+    padding-left: 3px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  }
+
+  .hf-vid-badge-row {
+    position: absolute;
+    top: 0.6rem;
+    left: 0.6rem;
+    right: 0.6rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+  }
+
+  .hf-vid-num,
+  .hf-vid-dur {
+    background: rgba(0, 0, 0, 0.72);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.22rem 0.5rem;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hf-vid-body {
+    padding: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .hf-vid-cat {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--hf-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .hf-vid-name {
+    font-size: 0.92rem;
+    line-height: 1.35;
+    font-weight: 600;
+    color: var(--hf-text);
+  }
+
+  .hf-vid-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(12, 12, 11, 0.88);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  .hf-vid-modal.is-open {
+    display: flex;
+  }
+
+  .hf-vid-dialog {
+    position: relative;
+    width: min(420px, 100%);
+    max-height: 94vh;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .hf-vid-player-box {
+    position: relative;
+    aspect-ratio: 9 / 16;
+    max-height: 76vh;
+    margin: 0 auto;
+    width: 100%;
+    background: #000;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .hf-vid-player-box video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .hf-vid-error {
+    position: absolute;
+    inset: 0;
+    display: none;
+    place-items: center;
+    padding: 1.5rem;
+    text-align: center;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.85);
+    font-size: 0.92rem;
+  }
+
+  .hf-vid-error.is-visible {
+    display: grid;
+  }
+
+  .hf-vid-meta {
+    color: #fff;
+    text-align: center;
+  }
+
+  .hf-vid-meta-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .hf-vid-meta-sub {
+    margin: 0.2rem 0 0;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .hf-vid-controls {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .hf-vid-ctrl {
+    flex: 1;
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border-radius: 999px;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .hf-vid-ctrl:hover {
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  .hf-vid-close {
+    position: absolute;
+    top: -0.5rem;
+    right: -0.5rem;
+    z-index: 2;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: none;
+    background: #fff;
+    color: #111;
+    font-size: 1.25rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  }
+
+  @media (max-width: 520px) {
+    .hf-vid-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    .hf-vid-close {
+      top: 0.5rem;
+      right: 0.5rem;
+    }
+  }
+</style>
+
+<section id="videolar" aria-labelledby="hf-vid-heading">
+  <div class="hf-vid-wrap">
+    <div class="hf-vid-header">
+      <p class="hf-vid-eyebrow">hatbonFİT · Video Kütüphanesi</p>
+      <h2 id="hf-vid-heading" class="hf-vid-title">Kısa Açıklayıcı Videolar</h2>
+      <p class="hf-vid-lead">
+        9:16 dikey formatta 29 kısa rehber: Reformer tekniği, günlük rutinler,
+        çocuk hareket eğitimi ve doğru bilinen yanlışlar.
+      </p>
+    </div>
+
+    <div class="hf-vid-filters" id="hf-vid-filters" role="tablist" aria-label="Video kategorileri"></div>
+    <div class="hf-vid-grid" id="hf-vid-grid"></div>
+  </div>
+</section>
+
+<div class="hf-vid-modal" id="hf-vid-modal" role="dialog" aria-modal="true" aria-labelledby="hf-vid-modal-title">
+  <div class="hf-vid-dialog">
+    <button type="button" class="hf-vid-close" id="hf-vid-close" aria-label="Kapat">&times;</button>
+    <div class="hf-vid-player-box">
+      <video id="hf-vid-player" controls playsinline preload="metadata"></video>
+      <div class="hf-vid-error" id="hf-vid-error">
+        Video şu an yüklenemedi. Dosya yolunu ve video adını kontrol edin.
+      </div>
+    </div>
+    <div class="hf-vid-meta">
+      <h3 class="hf-vid-meta-title" id="hf-vid-modal-title"></h3>
+      <p class="hf-vid-meta-sub" id="hf-vid-modal-sub"></p>
+    </div>
+    <div class="hf-vid-controls">
+      <button type="button" class="hf-vid-ctrl" id="hf-vid-prev">&larr; Önceki</button>
+      <button type="button" class="hf-vid-ctrl" id="hf-vid-next">Sonraki &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const VIDEO_BASE = "videos/";
+  const POSTER_BASE = "posters/";
+  const VIDEO_EXT = ".mp4";
+  const POSTER_EXT = ".jpg";
+
+  const CATEGORIES = {
+    all: "Tümü",
+    teknik: "Temel Teknik",
+    yetiskin: "Yetişkin & Özel",
+    cocuk: "Çocuk & Genç",
+    mit: "Yanılgılar",
+    duzen: "Düzen & Zaman",
+    nefes: "Nefes & Toparlanma",
+    sistem: "hatbonFİT Sistemi"
+  };
+
+  const VIDEOS = [
+    { id: "01", file: "v01_yay_ayari", cat: "teknik", dur: 28.6, title: "Reformer'da yay ayarının çalışan kası değiştirmesi" },
+    { id: "02", file: "v02_omurga_artikulasyonu", cat: "teknik", dur: 31.1, title: "Omurga artikülasyonu: sırtı omur omur indirmek" },
+    { id: "03", file: "v03_nefes_uyumu", cat: "teknik", dur: 27.3, title: "Nefes ile hareketi eşleştirmek" },
+    { id: "04", file: "v04_sabah_rutini", cat: "yetiskin", dur: 35.3, title: "Evde 10 dakikalık sabah rutini" },
+    { id: "05", file: "v05_masa_basi", cat: "yetiskin", dur: 32.8, title: "Dokuz saat masa başı: boyun ve omuz" },
+    { id: "06", file: "v06_postpartum", cat: "yetiskin", dur: 37.2, title: "Postpartum: karın duvarını yeniden tanımak" },
+    { id: "07", file: "v07_kirkyas_sonrasi", cat: "yetiskin", dur: 31.8, title: "Kırk yaş sonrası: kemik sağlığı için yük" },
+    { id: "08", file: "v08_fitik_sonrasi", cat: "yetiskin", dur: 33.7, title: "Omurga sağlığı: fıtık sonrası güvenli dönüş" },
+    { id: "09", file: "v09_denge_oyunu", cat: "cocuk", dur: 29.1, title: "4-6 yaş: denge oyunu, düşme korkusu değil" },
+    { id: "10", file: "v10_brans_alfabesi", cat: "cocuk", dur: 34.3, title: "7-10 yaş: esneklik ve branş altyapısı" },
+    { id: "11", file: "v11_ergen_postur", cat: "cocuk", dur: 34.4, title: "11-14 yaş: postür ve skolyoz farkındalığı" },
+    { id: "12", file: "v12_canta_masa", cat: "cocuk", dur: 33.5, title: "Ebeveyne ev kontrolü: sırt çantası ve masa" },
+    { id: "13", file: "v13_mekik_miti", cat: "mit", dur: 29.1, title: "\"Mekik göbek eritir\" yanılgısı" },
+    { id: "14", file: "v14_agirlik_miti", cat: "mit", dur: 27.1, title: "\"Ağırlık kadını irileştirir\" yanılgısı" },
+    { id: "15", file: "v15_pilates_kontrol", cat: "mit", dur: 29.9, title: "\"Pilates sadece esneklik\" yanılgısı" },
+    { id: "16", file: "v16_bel_agrisi_miti", cat: "mit", dur: 32.3, title: "\"Bel ağrısında yatmak gerekir\" yanılgısı" },
+    { id: "17", file: "v17_cocuk_erken_mit", cat: "mit", dur: 37.4, title: "\"Çocuk erken başlarsa zarar görür\" yanılgısı" },
+    { id: "18", file: "v18_is_cikisi_30dk", cat: "duzen", dur: 31.4, title: "İş çıkışı 30 dakika: verimli çerçeve" },
+    { id: "19", file: "v19_ev_mi_studyoda", cat: "duzen", dur: 32.4, title: "Evde mi stüdyoda mı: karar ölçütleri" },
+    { id: "20", file: "v20_hibrit_duzen", cat: "duzen", dur: 30.0, title: "Hibrit düzen: haftada bir stüdyo, bir ev" },
+    { id: "21", file: "v21_mikro_mola", cat: "duzen", dur: 30.1, title: "Gün içi mikro molalar: üç kez iki dakika" },
+    { id: "22", file: "v22_diyafram_nefesi", cat: "nefes", dur: 27.9, title: "Diyafram nefesi: kaburgayı yana açmak" },
+    { id: "23", file: "v23_pelvik_taban", cat: "nefes", dur: 31.9, title: "Pelvik taban farkındalığı: sessiz bir çalışma" },
+    { id: "24", file: "v24_uyku_ve_hareket", cat: "nefes", dur: 29.1, title: "Uyku ve hareket: ölçülü bir ilişki" },
+    { id: "25", file: "v25_aktif_dinlenme", cat: "nefes", dur: 30.1, title: "Aktif dinlenme: boş gün, hareketsiz gün değil" },
+    { id: "26", file: "v26_1996_tecrube", cat: "sistem", dur: 36.7, title: "1996'dan beri: tecrübenin görünen yüzü" },
+    { id: "27", file: "v27_biyomekanik_plan", cat: "sistem", dur: 37.1, title: "1:1 biyomekanik plan nasıl kuruluyor" },
+    { id: "28", file: "v28_anne_cocuk_iki_plan", cat: "sistem", dur: 36.0, title: "Anne ve çocuk aynı salonda: iki ayrı plan" },
+    { id: "29", file: "v29_studyoda_veya_evde", cat: "sistem", dur: 31.6, title: "Stüdyo mu ev mi: mahallede aynı sistem" }
+  ];
+
+  const filtersEl = document.getElementById("hf-vid-filters");
+  const gridEl = document.getElementById("hf-vid-grid");
+  const modalEl = document.getElementById("hf-vid-modal");
+  const playerEl = document.getElementById("hf-vid-player");
+  const errorEl = document.getElementById("hf-vid-error");
+  const titleEl = document.getElementById("hf-vid-modal-title");
+  const subEl = document.getElementById("hf-vid-modal-sub");
+  const closeBtn = document.getElementById("hf-vid-close");
+  const prevBtn = document.getElementById("hf-vid-prev");
+  const nextBtn = document.getElementById("hf-vid-next");
+
+  let activeCat = "all";
+  let visibleList = [...VIDEOS];
+  let currentIndex = 0;
+
+  const formatDuration = (sec) => {
+    const total = Math.round(sec);
+    return Math.floor(total / 60) + ":" + String(total % 60).padStart(2, "0");
+  };
+
+  const renderFilters = () => {
+    filtersEl.textContent = "";
+    Object.entries(CATEGORIES).forEach(([key, label]) => {
+      const count = key === "all" ? VIDEOS.length : VIDEOS.filter((v) => v.cat === key).length;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "hf-vid-filter" + (activeCat === key ? " is-active" : "");
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", String(activeCat === key));
+      btn.textContent = `${label} (${count})`;
+      btn.addEventListener("click", () => {
+        activeCat = key;
+        renderFilters();
+        renderGrid();
+      });
+      filtersEl.appendChild(btn);
+    });
+  };
+
+  const renderGrid = () => {
+    visibleList = activeCat === "all" ? [...VIDEOS] : VIDEOS.filter((v) => v.cat === activeCat);
+    gridEl.textContent = "";
+
+    visibleList.forEach((v, idx) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "hf-vid-card";
+      card.setAttribute("aria-label", `${v.id}. video: ${v.title}`);
+
+      const thumb = document.createElement("div");
+      thumb.className = "hf-vid-thumb";
+
+      const img = document.createElement("img");
+      img.src = `${POSTER_BASE}${v.file}${POSTER_EXT}`;
+      img.alt = v.title;
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.addEventListener("error", () => {
+        img.style.visibility = "hidden";
+      });
+
+      const badges = document.createElement("div");
+      badges.className = "hf-vid-badge-row";
+
+      const num = document.createElement("span");
+      num.className = "hf-vid-num";
+      num.textContent = v.id;
+
+      const dur = document.createElement("span");
+      dur.className = "hf-vid-dur";
+      dur.textContent = formatDuration(v.dur);
+
+      badges.append(num, dur);
+
+      const play = document.createElement("div");
+      play.className = "hf-vid-play";
+      const tri = document.createElement("span");
+      tri.textContent = "▶";
+      play.appendChild(tri);
+
+      thumb.append(img, badges, play);
+
+      const body = document.createElement("div");
+      body.className = "hf-vid-body";
+
+      const cat = document.createElement("span");
+      cat.className = "hf-vid-cat";
+      cat.textContent = CATEGORIES[v.cat];
+
+      const name = document.createElement("span");
+      name.className = "hf-vid-name";
+      name.textContent = v.title;
+
+      body.append(cat, name);
+      card.append(thumb, body);
+
+      card.addEventListener("click", () => openModal(idx));
+      gridEl.appendChild(card);
+    });
+  };
+
+  const loadVideoAt = (idx) => {
+    currentIndex = (idx + visibleList.length) % visibleList.length;
+    const v = visibleList[currentIndex];
+    errorEl.classList.remove("is-visible");
+    titleEl.textContent = v.title;
+    subEl.textContent = `${v.id} / 29 · ${CATEGORIES[v.cat]} · ${formatDuration(v.dur)}`;
+    playerEl.poster = `${POSTER_BASE}${v.file}${POSTER_EXT}`;
+    playerEl.src = `${VIDEO_BASE}${v.file}${VIDEO_EXT}`;
+    playerEl.load();
+    playerEl.play().catch(() => {});
+  };
+
+  const openModal = (idx) => {
+    modalEl.classList.add("is-open");
+    document.body.style.overflow = "hidden";
+    loadVideoAt(idx);
+    closeBtn.focus();
+  };
+
+  const closeModal = () => {
+    modalEl.classList.remove("is-open");
+    document.body.style.overflow = "";
+    errorEl.classList.remove("is-visible");
+    playerEl.pause();
+    playerEl.removeAttribute("src");
+    playerEl.load();
+  };
+
+  playerEl.addEventListener("error", () => {
+    if (modalEl.classList.contains("is-open") && playerEl.hasAttribute("src")) {
+      errorEl.classList.add("is-visible");
+    }
+  });
+
+  closeBtn.addEventListener("click", closeModal);
+  prevBtn.addEventListener("click", () => loadVideoAt(currentIndex - 1));
+  nextBtn.addEventListener("click", () => loadVideoAt(currentIndex + 1));
+
+  modalEl.addEventListener("click", (e) => {
+    if (e.target === modalEl) closeModal();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (!modalEl.classList.contains("is-open")) return;
+    if (e.key === "Escape") closeModal();
+    if (e.key === "ArrowLeft") loadVideoAt(currentIndex - 1);
+    if (e.key === "ArrowRight") loadVideoAt(currentIndex + 1);
+  });
+
+  renderFilters();
+  renderGrid();
+})();
+</script>
+<!-- ===== /hatbonFIT Video Bolumu ===== -->
+
+</main>
 
   <!-- =========================================================
        FOOTER + YÜKSEK KALİTELİ hatbonFİT LOCKUP + 1:1 beeNEO PARTNER PLAKASI
